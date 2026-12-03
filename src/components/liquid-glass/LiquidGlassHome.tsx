@@ -61,36 +61,36 @@ export function LiquidGlassHome({
 
       {/* 5. Minimalist Glass Genre Pills */}
       <section className="space-y-4">
-        <div className="flex items-center gap-2">
-          <div className="flex size-7 items-center justify-center rounded-full bg-white text-slate-950 shadow-sm">
-            <Compass className="size-3.5" />
+        <div className="flex items-center gap-2.5">
+          <div className="flex size-8 items-center justify-center rounded-full bg-white text-slate-950 shadow-[0_4px_14px_rgba(0,0,0,0.25),inset_0_1px_1px_#ffffff]">
+            <Compass className="size-4" />
           </div>
           <div>
-            <h2 className="font-display text-lg sm:text-2xl font-bold tracking-tight text-white">
+            <h2 className="font-display text-lg sm:text-2xl font-bold tracking-tight text-white liquid-glass-text-shadow">
               Browse by Atmosphere
             </h2>
-            <p className="text-xs text-white/60 font-medium">Explore curated genres in frosted glass</p>
+            <p className="text-xs text-white/80 font-medium liquid-glass-text-shadow">Explore curated genres in frosted glass</p>
           </div>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
           {GLASS_GENRES.map((g) => (
             <Link
               key={g.name}
               to="/browse"
               search={{ genre: String(g.mal_id), page: 1, type: "", order: "popularity" }}
-              className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/15 bg-white/[0.05] p-4 shadow-[0_12px_30px_rgba(0,0,0,0.5),inset_0_1px_1.5px_rgba(255,255,255,0.2)] backdrop-blur-2xl transition-all duration-300 hover:-translate-y-1 hover:border-white/30 hover:bg-white/[0.1] hover:shadow-xl"
+              className="liquid-glass-surface liquid-glass-surface-interactive group relative flex flex-col justify-between overflow-hidden rounded-[2rem] p-4.5"
             >
               <div className="flex items-center justify-between">
-                <span className="font-display text-sm font-bold text-white group-hover:text-cyan-200">
+                <span className="font-display text-sm font-bold text-white group-hover:text-amber-200 liquid-glass-text-shadow">
                   {g.name}
                 </span>
-                <Sparkles className="size-3.5 text-white/40 group-hover:text-cyan-400 transition-colors" />
+                <Sparkles className="size-3.5 text-white/70 group-hover:text-amber-300 transition-colors" />
               </div>
-              <p className="mt-2 text-[11px] text-white/50 line-clamp-1 leading-snug">
+              <p className="mt-2 text-[11px] text-white/80 line-clamp-1 leading-snug liquid-glass-text-shadow">
                 {g.desc}
               </p>
-              <span className="mt-3 text-[10px] font-bold text-white/40 uppercase tracking-wider group-hover:text-white transition-colors">
+              <span className="mt-3 text-[10px] font-bold text-white/70 uppercase tracking-wider group-hover:text-white transition-colors liquid-glass-text-shadow">
                 Explore →
               </span>
             </Link>

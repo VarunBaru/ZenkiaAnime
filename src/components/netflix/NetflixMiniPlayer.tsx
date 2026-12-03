@@ -68,7 +68,7 @@ export function NetflixMiniPlayer() {
       <div
         className={`flex items-center justify-between gap-3 sm:gap-4 rounded-full px-4 py-2.5 sm:px-5 sm:py-3 transition-all duration-300 ${
           isGlass
-            ? "border border-white/90 bg-white/80 text-slate-900 shadow-[0_20px_50px_-10px_rgba(100,116,139,0.2),inset_0_1.5px_2px_#ffffff] backdrop-blur-3xl"
+            ? "liquid-glass-surface text-white"
             : "border border-white/20 bg-[#12141a]/95 text-white shadow-[0_25px_60px_rgba(0,0,0,0.95)] backdrop-blur-2xl"
         }`}
       >
@@ -87,14 +87,14 @@ export function NetflixMiniPlayer() {
               alt={title}
               className={`size-9 sm:size-11 shrink-0 rounded-xl object-cover ring-1 transition-all ${
                 isGlass
-                  ? "ring-black/10 group-hover:ring-black/25 shadow-sm"
+                  ? "ring-white/35 group-hover:ring-white/70 shadow-sm"
                   : "ring-white/15 group-hover:ring-white/40"
               }`}
             />
           ) : (
             <div
               className={`size-9 sm:size-11 shrink-0 rounded-xl ${
-                isGlass ? "bg-slate-200" : "bg-white/10 ring-1 ring-white/15"
+                isGlass ? "bg-white/20 ring-1 ring-white/30" : "bg-white/10 ring-1 ring-white/15"
               }`}
             />
           )}
@@ -103,7 +103,7 @@ export function NetflixMiniPlayer() {
             <p
               className={`truncate text-xs sm:text-sm font-bold transition-colors ${
                 isGlass
-                  ? "text-slate-900 group-hover:text-slate-950"
+                  ? "text-white group-hover:text-amber-200 liquid-glass-text-shadow"
                   : "text-white group-hover:text-emerald-400"
               }`}
             >
@@ -111,7 +111,7 @@ export function NetflixMiniPlayer() {
             </p>
             <p
               className={`truncate text-[10px] sm:text-[11px] ${
-                isGlass ? "text-slate-500 font-medium" : "text-white/50"
+                isGlass ? "text-white/75 font-medium liquid-glass-text-shadow" : "text-white/50"
               }`}
             >
               {subtitle}
@@ -128,7 +128,7 @@ export function NetflixMiniPlayer() {
               setIsDismissed(true);
             }}
             className={`transition-colors p-1 ${
-              isGlass ? "text-slate-400 hover:text-slate-800" : "text-white/40 hover:text-white"
+              isGlass ? "text-white/60 hover:text-white" : "text-white/40 hover:text-white"
             }`}
             title="Dismiss mini player"
             aria-label="Dismiss"
@@ -148,7 +148,7 @@ export function NetflixMiniPlayer() {
               }
             }}
             className={`transition-colors p-1 ${
-              isGlass ? "text-slate-600 hover:text-slate-950" : "text-white/70 hover:text-white"
+              isGlass ? "text-white/80 hover:text-white" : "text-white/70 hover:text-white"
             }`}
             title="Previous episode"
             aria-label="Previous episode"
@@ -162,16 +162,16 @@ export function NetflixMiniPlayer() {
             onClick={handleTogglePlay}
             className={`grid size-8 sm:size-9 place-items-center rounded-full shadow-md transition-transform hover:scale-110 active:scale-95 ${
               isGlass
-                ? "bg-slate-950 text-white shadow-slate-900/20"
+                ? "bg-white text-slate-950 shadow-[0_4px_14px_rgba(0,0,0,0.3)]"
                 : "bg-white text-black"
             }`}
             title={isPlaying ? "Pause" : "Play"}
             aria-label={isPlaying ? "Pause" : "Play"}
           >
             {isPlaying ? (
-              <Pause className={`size-4 ${isGlass ? "fill-white" : "fill-black"}`} />
+              <Pause className="size-4 fill-black" />
             ) : (
-              <Play className={`size-4 translate-x-0.5 ${isGlass ? "fill-white" : "fill-black"}`} />
+              <Play className="size-4 translate-x-0.5 fill-black" />
             )}
           </button>
 
@@ -187,7 +187,7 @@ export function NetflixMiniPlayer() {
               }
             }}
             className={`transition-colors p-1 ${
-              isGlass ? "text-slate-600 hover:text-slate-950" : "text-white/70 hover:text-white"
+              isGlass ? "text-white/80 hover:text-white" : "text-white/70 hover:text-white"
             }`}
             title="Next episode"
             aria-label="Next episode"
@@ -201,7 +201,7 @@ export function NetflixMiniPlayer() {
               e.stopPropagation();
             }}
             className={`transition-colors p-1 hidden sm:block ${
-              isGlass ? "text-slate-400 hover:text-slate-800" : "text-white/50 hover:text-white"
+              isGlass ? "text-white/60 hover:text-white" : "text-white/50 hover:text-white"
             }`}
             title="Repeat"
             aria-label="Repeat"
@@ -213,7 +213,7 @@ export function NetflixMiniPlayer() {
         {/* Right: Time & Volume */}
         <div
           className={`hidden sm:flex items-center gap-3 shrink-0 ${
-            isGlass ? "text-slate-500" : "text-white/60"
+            isGlass ? "text-white/75 liquid-glass-text-shadow" : "text-white/60"
           }`}
         >
           <span className="text-[11px] font-mono tabular-nums">{timeString}</span>
@@ -224,14 +224,12 @@ export function NetflixMiniPlayer() {
               e.stopPropagation();
               setIsMuted(!isMuted);
             }}
-            className={`transition-colors p-1 ${
-              isGlass ? "hover:text-slate-900" : "hover:text-white"
-            }`}
+            className="transition-colors p-1 hover:text-white"
             title={isMuted ? "Unmute" : "Mute"}
             aria-label={isMuted ? "Unmute" : "Mute"}
           >
             {isMuted ? (
-              <VolumeX className="size-4 text-red-500" />
+              <VolumeX className="size-4 text-red-400" />
             ) : (
               <Volume2 className="size-4" />
             )}

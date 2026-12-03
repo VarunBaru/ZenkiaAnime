@@ -215,19 +215,19 @@ function AppLayout() {
 
   if (theme === "glass") {
     return (
-      <div className="min-h-screen w-full bg-[#08090e] text-white flex flex-col relative selection:bg-white selection:text-black overflow-x-hidden">
-        {/* Soft Ambient Floating Liquid Orbs for Optical Refraction */}
+      <div className="min-h-screen w-full text-white flex flex-col relative selection:bg-white selection:text-black overflow-x-hidden">
+        {/* Soft Golden Sunset & Cloud Refraction Glow Orbs */}
         <div
           aria-hidden="true"
-          className="pointer-events-none fixed -top-40 -left-40 size-[600px] rounded-full bg-gradient-to-br from-indigo-500/25 via-purple-500/15 to-transparent blur-[140px]"
+          className="pointer-events-none fixed -top-32 right-1/4 size-[650px] rounded-full bg-gradient-to-br from-amber-400/25 via-orange-500/15 to-transparent blur-[140px]"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none fixed top-1/4 -right-40 size-[650px] rounded-full bg-gradient-to-bl from-cyan-500/20 via-blue-500/15 to-transparent blur-[140px]"
+          className="pointer-events-none fixed top-1/3 -left-32 size-[700px] rounded-full bg-gradient-to-tr from-sky-400/20 via-indigo-500/15 to-transparent blur-[150px]"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none fixed bottom-10 left-1/4 size-[600px] rounded-full bg-gradient-to-tr from-emerald-500/15 via-teal-500/10 to-transparent blur-[130px]"
+          className="pointer-events-none fixed bottom-10 right-10 size-[600px] rounded-full bg-gradient-to-tl from-purple-500/15 via-rose-500/10 to-transparent blur-[140px]"
         />
 
         <LiquidGlassHeader />
