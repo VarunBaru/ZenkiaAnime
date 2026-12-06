@@ -84,9 +84,9 @@ export function ProfileHeader({
         </button>
       </div>
 
-      {/* Overlapping profile identity & actions anchored to bottom of banner */}
-      <div className="col-start-1 row-start-1 self-end relative z-10 mx-auto w-full max-w-[1100px] px-4 pt-20 pb-5 sm:px-6 sm:pb-7">
-        <div className="flex flex-wrap items-end gap-4">
+      {/* Overlapping profile identity & actions anchored to bottom-left corner of banner */}
+      <div className="col-start-1 row-start-1 self-end relative z-10 w-full px-3 pt-20 pb-4 sm:px-6 sm:pb-6">
+        <div className="flex flex-wrap items-end gap-3 sm:gap-4">
           <div className="size-20 shrink-0 overflow-hidden rounded-xl border-4 border-background bg-muted shadow-2xl sm:size-28">
             {avatarUrl ? (
               <img src={avatarUrl} alt={username} className="size-full object-cover" />

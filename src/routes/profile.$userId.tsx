@@ -95,7 +95,7 @@ function PublicProfilePage() {
           )}
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background via-background/60 via-40% to-black/20" />
         </div>
-        <div className="col-start-1 row-start-1 self-end relative z-10 mx-auto flex w-full max-w-[1100px] flex-wrap items-end gap-4 px-4 pt-20 pb-5 sm:px-6 sm:pb-7">
+        <div className="col-start-1 row-start-1 self-end relative z-10 flex w-full flex-wrap items-end gap-3 px-3 pt-20 pb-4 sm:gap-4 sm:px-6 sm:pb-6">
           <div className="size-20 overflow-hidden rounded-xl border-4 border-background bg-muted shadow-2xl sm:size-28">
             {p.avatar_url ? (
               <img src={p.avatar_url} alt="" className="size-full object-cover" />
