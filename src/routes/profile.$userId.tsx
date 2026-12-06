@@ -77,27 +77,25 @@ function PublicProfilePage() {
     theme === "netflix"
       ? "-mx-3 -mt-4 sm:-mx-8 lg:-mx-10"
       : theme === "shonen-jump"
-        ? "-mx-3 -mt-4 sm:-mx-8 lg:-mx-12"
+        ? "relative left-1/2 w-screen -translate-x-1/2 -mt-4"
         : "";
 
   return (
     <div>
       <section className={`${breakoutClass} border-b border-border/60 bg-card/40`}>
-        <div
-          className="relative h-52 w-full overflow-hidden bg-gradient-to-br from-accent/50 via-purple-500/30 to-blue-500/30 sm:h-72 lg:h-80"
-          style={
-            p.banner_url
-              ? {
-                  backgroundImage: `url(${p.banner_url})`,
-                  backgroundPosition: "center",
-                  backgroundSize: "cover",
-                }
-              : undefined
-          }
-        >
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/25 to-black/25" />
+        <div className="relative w-full overflow-hidden bg-gradient-to-br from-accent/50 via-purple-500/30 to-blue-500/30">
+          {p.banner_url ? (
+            <img
+              src={p.banner_url}
+              alt={`${p.username || "User"}'s profile banner`}
+              className="block h-auto max-h-[75vh] min-h-[200px] w-full object-cover object-center sm:min-h-[280px]"
+            />
+          ) : (
+            <div className="h-52 w-full sm:h-72 lg:h-80" />
+          )}
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-background/90 to-transparent" />
         </div>
-        <div className="relative z-10 mx-auto -mt-12 flex max-w-[1100px] flex-wrap items-end gap-4 px-4 pb-6 sm:-mt-16 sm:px-6">
+        <div className="relative z-10 mx-auto -mt-10 flex max-w-[1100px] flex-wrap items-end gap-4 px-4 pb-6 sm:-mt-14 sm:px-6">
           <div className="size-24 overflow-hidden rounded-xl border-4 border-background bg-muted shadow-xl sm:size-28">
             {p.avatar_url ? (
               <img src={p.avatar_url} alt="" className="size-full object-cover" />

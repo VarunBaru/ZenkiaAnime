@@ -268,7 +268,7 @@ export function EditProfileModal({
                   <img
                     src={bannerUrl}
                     alt="Banner preview"
-                    className="mt-2 h-24 w-full border-2 border-border object-cover"
+                    className="mt-2 h-auto max-h-48 w-full border-2 border-border object-cover"
                     onError={(e) => {
                       (e.currentTarget as HTMLImageElement).style.display = "none";
                     }}

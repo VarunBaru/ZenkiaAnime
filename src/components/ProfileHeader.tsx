@@ -53,30 +53,28 @@ export function ProfileHeader({
     theme === "netflix"
       ? "-mx-3 -mt-4 sm:-mx-8 lg:-mx-10"
       : theme === "shonen-jump"
-        ? "-mx-3 -mt-4 sm:-mx-8 lg:-mx-12"
+        ? "relative left-1/2 w-screen -translate-x-1/2 -mt-4"
         : "";
 
   return (
     <header className={`${breakoutClass} border-b border-border/60 bg-card/40`}>
-      {/* Full-width edge-to-edge banner */}
-      <div
-        className="relative h-52 w-full overflow-hidden bg-gradient-to-br from-accent/45 via-purple-600/30 to-indigo-900/40 sm:h-72 lg:h-80"
-        style={
-          bannerUrl
-            ? {
-                backgroundImage: `url(${bannerUrl})`,
-                backgroundSize: "cover",
-                backgroundPosition: "center",
-              }
-            : undefined
-        }
-      >
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/25 to-black/30" />
-        <div className="mx-auto flex h-full max-w-[1200px] items-start justify-end px-4 pt-4 sm:px-6 sm:pt-5">
+      {/* Full-width edge-to-edge banner showing the full image */}
+      <div className="relative w-full overflow-hidden bg-gradient-to-br from-accent/45 via-purple-600/30 to-indigo-900/40">
+        {bannerUrl ? (
+          <img
+            src={bannerUrl}
+            alt={`${username}'s profile banner`}
+            className="block h-auto max-h-[75vh] min-h-[200px] w-full object-cover object-center sm:min-h-[280px]"
+          />
+        ) : (
+          <div className="h-52 w-full sm:h-72 lg:h-80" />
+        )}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-background/90 to-transparent" />
+        <div className="absolute top-3 right-3 z-10 sm:top-5 sm:right-6">
           <button
             type="button"
             onClick={onEdit}
-            className="ink-panel-sm ink-press relative z-10 inline-flex items-center gap-1.5 bg-card/90 px-3.5 py-2 font-mono text-[10px] font-bold tracking-widest uppercase backdrop-blur-md"
+            className="ink-panel-sm ink-press inline-flex items-center gap-1.5 bg-card/90 px-3.5 py-2 font-mono text-[10px] font-bold tracking-widest uppercase backdrop-blur-md"
           >
             <Edit2 className="size-3.5" /> Edit profile
           </button>
@@ -84,7 +82,7 @@ export function ProfileHeader({
       </div>
 
       {/* Aligned profile identity & quick actions */}
-      <div className="relative z-10 mx-auto -mt-12 max-w-[1100px] px-4 pb-6 sm:-mt-16 sm:px-6">
+      <div className="relative z-10 mx-auto -mt-10 max-w-[1100px] px-4 pb-6 sm:-mt-14 sm:px-6">
         <div className="flex flex-wrap items-end gap-4">
           <div className="size-24 shrink-0 overflow-hidden rounded-xl border-4 border-background bg-muted shadow-xl sm:size-28">
             {avatarUrl ? (

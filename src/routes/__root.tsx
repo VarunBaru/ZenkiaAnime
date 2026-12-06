@@ -202,7 +202,7 @@ function AppLayout() {
 
   if (theme === "shonen-jump") {
     return (
-      <div className="min-h-screen w-full bg-[#0c0d12] text-white flex flex-col relative selection:bg-[#E60012] selection:text-white">
+      <div className="min-h-screen w-full overflow-x-clip bg-[#0c0d12] text-white flex flex-col relative selection:bg-[#E60012] selection:text-white">
         <ShonenJumpHeader />
         <main className="flex-1 px-3 py-4 sm:px-8 lg:px-12 pb-28 sm:pb-36 max-w-[1700px] w-full mx-auto">
           <Outlet />
