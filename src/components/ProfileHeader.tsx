@@ -57,34 +57,37 @@ export function ProfileHeader({
         : "";
 
   return (
-    <header className={`${breakoutClass} border-b border-border/60 bg-card/40`}>
-      {/* Full-width edge-to-edge banner showing the full image */}
-      <div className="relative w-full overflow-hidden bg-gradient-to-br from-accent/45 via-purple-600/30 to-indigo-900/40">
+    <header className={`${breakoutClass} relative grid overflow-hidden border-b border-border/60 bg-gradient-to-br from-accent/45 via-purple-600/30 to-indigo-900/40`}>
+      {/* Full-width edge-to-edge banner layer */}
+      <div className="col-start-1 row-start-1 relative w-full overflow-hidden">
         {bannerUrl ? (
           <img
             src={bannerUrl}
             alt={`${username}'s profile banner`}
-            className="block h-auto max-h-[75vh] min-h-[200px] w-full object-cover object-center sm:min-h-[280px]"
+            className="block h-auto max-h-[78vh] min-h-[280px] w-full object-cover object-center sm:min-h-[360px] lg:min-h-[420px]"
           />
         ) : (
-          <div className="h-52 w-full sm:h-72 lg:h-80" />
+          <div className="min-h-[280px] w-full sm:min-h-[360px] lg:min-h-[420px]" />
         )}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-background/90 to-transparent" />
-        <div className="absolute top-3 right-3 z-10 sm:top-5 sm:right-6">
-          <button
-            type="button"
-            onClick={onEdit}
-            className="ink-panel-sm ink-press inline-flex items-center gap-1.5 bg-card/90 px-3.5 py-2 font-mono text-[10px] font-bold tracking-widest uppercase backdrop-blur-md"
-          >
-            <Edit2 className="size-3.5" /> Edit profile
-          </button>
-        </div>
+        {/* Smooth gradient scrim so overlapping profile info stays readable */}
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background via-background/60 via-40% to-black/20" />
       </div>
 
-      {/* Aligned profile identity & quick actions */}
-      <div className="relative z-10 mx-auto -mt-10 max-w-[1100px] px-4 pb-6 sm:-mt-14 sm:px-6">
+      {/* Top-right Edit Profile trigger */}
+      <div className="col-start-1 row-start-1 self-start justify-self-end z-20 p-3 sm:p-5">
+        <button
+          type="button"
+          onClick={onEdit}
+          className="ink-panel-sm ink-press inline-flex items-center gap-1.5 bg-card/90 px-3.5 py-2 font-mono text-[10px] font-bold tracking-widest uppercase backdrop-blur-md"
+        >
+          <Edit2 className="size-3.5" /> Edit profile
+        </button>
+      </div>
+
+      {/* Overlapping profile identity & actions anchored to bottom of banner */}
+      <div className="col-start-1 row-start-1 self-end relative z-10 mx-auto w-full max-w-[1100px] px-4 pt-20 pb-5 sm:px-6 sm:pb-7">
         <div className="flex flex-wrap items-end gap-4">
-          <div className="size-24 shrink-0 overflow-hidden rounded-xl border-4 border-background bg-muted shadow-xl sm:size-28">
+          <div className="size-20 shrink-0 overflow-hidden rounded-xl border-4 border-background bg-muted shadow-2xl sm:size-28">
             {avatarUrl ? (
               <img src={avatarUrl} alt={username} className="size-full object-cover" />
             ) : (
@@ -93,20 +96,26 @@ export function ProfileHeader({
               </div>
             )}
           </div>
-          <div className="min-w-0 flex-1 pb-1">
-            <h1 className="truncate font-display text-2xl sm:text-3xl lg:text-4xl">{username}</h1>
-            <p className="mt-1 font-mono text-[10px] tracking-widest text-muted-foreground uppercase">
+          <div className="min-w-0 flex-1 pb-0.5">
+            <h1 className="truncate font-display text-2xl drop-shadow-sm sm:text-3xl lg:text-4xl">
+              {username}
+            </h1>
+            <p className="mt-1 font-mono text-[10px] tracking-widest text-foreground/75 uppercase">
               ID: {profile?.id.slice(0, 8)}…
               {joinDate ? ` · Joined ${joinDate}` : ""}
             </p>
           </div>
         </div>
 
-        {bio && <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">{bio}</p>}
+        {bio && (
+          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-foreground/85 drop-shadow-sm">
+            {bio}
+          </p>
+        )}
 
         <div className="mt-4 flex flex-wrap items-center gap-2.5 sm:gap-3">
           <span
-            className={`inline-flex items-center gap-1.5 border-2 px-2.5 py-1.5 font-mono text-[10px] font-bold tracking-widest uppercase ${
+            className={`inline-flex items-center gap-1.5 border-2 bg-background/60 px-2.5 py-1.5 font-mono text-[10px] font-bold tracking-widest uppercase backdrop-blur-md ${
               isPublic ? "border-emerald-500/60 text-emerald-400" : "border-border text-muted-foreground"
             }`}
           >
@@ -116,7 +125,7 @@ export function ProfileHeader({
           <button
             type="button"
             onClick={copyLink}
-            className="ink-panel-sm ink-press inline-flex items-center gap-1.5 bg-card px-3 py-1.5 font-mono text-[10px] font-bold tracking-widest uppercase"
+            className="ink-panel-sm ink-press inline-flex items-center gap-1.5 bg-card/90 px-3 py-1.5 font-mono text-[10px] font-bold tracking-widest uppercase backdrop-blur-md"
           >
             {copied ? <Check className="size-3" /> : <Copy className="size-3" />}
             Copy profile link

@@ -82,21 +82,21 @@ function PublicProfilePage() {
 
   return (
     <div>
-      <section className={`${breakoutClass} border-b border-border/60 bg-card/40`}>
-        <div className="relative w-full overflow-hidden bg-gradient-to-br from-accent/50 via-purple-500/30 to-blue-500/30">
+      <section className={`${breakoutClass} relative grid overflow-hidden border-b border-border/60 bg-gradient-to-br from-accent/50 via-purple-500/30 to-blue-500/30`}>
+        <div className="col-start-1 row-start-1 relative w-full overflow-hidden">
           {p.banner_url ? (
             <img
               src={p.banner_url}
               alt={`${p.username || "User"}'s profile banner`}
-              className="block h-auto max-h-[75vh] min-h-[200px] w-full object-cover object-center sm:min-h-[280px]"
+              className="block h-auto max-h-[78vh] min-h-[260px] w-full object-cover object-center sm:min-h-[340px] lg:min-h-[400px]"
             />
           ) : (
-            <div className="h-52 w-full sm:h-72 lg:h-80" />
+            <div className="min-h-[260px] w-full sm:min-h-[340px] lg:min-h-[400px]" />
           )}
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-background/90 to-transparent" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background via-background/60 via-40% to-black/20" />
         </div>
-        <div className="relative z-10 mx-auto -mt-10 flex max-w-[1100px] flex-wrap items-end gap-4 px-4 pb-6 sm:-mt-14 sm:px-6">
-          <div className="size-24 overflow-hidden rounded-xl border-4 border-background bg-muted shadow-xl sm:size-28">
+        <div className="col-start-1 row-start-1 self-end relative z-10 mx-auto flex w-full max-w-[1100px] flex-wrap items-end gap-4 px-4 pt-20 pb-5 sm:px-6 sm:pb-7">
+          <div className="size-20 overflow-hidden rounded-xl border-4 border-background bg-muted shadow-2xl sm:size-28">
             {p.avatar_url ? (
               <img src={p.avatar_url} alt="" className="size-full object-cover" />
             ) : (
@@ -105,9 +105,11 @@ function PublicProfilePage() {
               </div>
             )}
           </div>
-          <div className="min-w-0 flex-1 pb-1">
-            <h1 className="truncate font-display text-2xl sm:text-3xl lg:text-4xl">{p.username || "Anime Fan"}</h1>
-            <p className="mt-1 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+          <div className="min-w-0 flex-1 pb-0.5">
+            <h1 className="truncate font-display text-2xl drop-shadow-sm sm:text-3xl lg:text-4xl">
+              {p.username || "Anime Fan"}
+            </h1>
+            <p className="mt-1 font-mono text-[10px] uppercase tracking-widest text-foreground/75">
               Zenkai member · Joined{" "}
               {new Date(p.created_at).toLocaleDateString(undefined, {
                 year: "numeric",
@@ -115,7 +117,11 @@ function PublicProfilePage() {
               })}
             </p>
           </div>
-          {p.bio && <p className="w-full text-sm leading-relaxed text-muted-foreground">{p.bio}</p>}
+          {p.bio && (
+            <p className="w-full max-w-3xl text-sm leading-relaxed text-foreground/85 drop-shadow-sm">
+              {p.bio}
+            </p>
+          )}
         </div>
       </section>
       <div className="mx-auto max-w-[1100px] space-y-8 px-1 py-6 sm:px-6 sm:py-8">
