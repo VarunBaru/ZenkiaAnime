@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "@tanstack/react-router";
+import { useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import {
   Play,
@@ -14,13 +14,10 @@ import {
 import { useAuth } from "@/hooks/useAuth";
 import { historyQuery, formatClock } from "@/lib/library";
 import { trendingQuery, posterOf } from "@/lib/jikan";
-import { usePreferences } from "@/lib/preferences";
 
 export function NetflixMiniPlayer() {
   const { user } = useAuth();
-  const { theme } = usePreferences();
   const navigate = useNavigate();
-  const isGlass = theme === "glass";
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
   const [isDismissed, setIsDismissed] = useState(false);
@@ -64,18 +61,12 @@ export function NetflixMiniPlayer() {
   };
 
   return (
-    <div className="fixed bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-[640px] pointer-events-auto animate-in fade-in slide-in-from-bottom-6 duration-300">
-      <div
-        className={`flex items-center justify-between gap-3 sm:gap-4 rounded-full px-4 py-2.5 sm:px-5 sm:py-3 transition-all duration-300 ${
-          isGlass
-            ? "liquid-glass-surface text-white"
-            : "border border-white/20 bg-[#12141a]/95 text-white shadow-[0_25px_60px_rgba(0,0,0,0.95)] backdrop-blur-2xl"
-        }`}
-      >
+    <div className="fixed bottom-3 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-1.5rem)] max-w-[640px] pointer-events-auto animate-in fade-in slide-in-from-bottom-6 duration-300">
+      <div className="flex items-center justify-between gap-2.5 sm:gap-4 rounded-full border border-white/20 bg-[#12141a]/95 px-3.5 py-2 sm:px-5 sm:py-3 text-white shadow-[0_20px_50px_rgba(0,0,0,0.92)] backdrop-blur-2xl transition-all duration-300">
         {/* Left: Thumbnail & Title Info */}
         <div
           onClick={handleOpenWatch}
-          className="flex min-w-0 flex-1 items-center gap-3 cursor-pointer group"
+          className="flex min-w-0 flex-1 items-center gap-2.5 sm:gap-3 cursor-pointer group"
           role="button"
           tabIndex={0}
           onKeyDown={(e) => e.key === "Enter" && handleOpenWatch()}
@@ -85,51 +76,33 @@ export function NetflixMiniPlayer() {
             <img
               src={image}
               alt={title}
-              className={`size-9 sm:size-11 shrink-0 rounded-xl object-cover ring-1 transition-all ${
-                isGlass
-                  ? "ring-white/35 group-hover:ring-white/70 shadow-sm"
-                  : "ring-white/15 group-hover:ring-white/40"
-              }`}
+              loading="lazy"
+              decoding="async"
+              className="size-9 sm:size-11 shrink-0 rounded-xl object-cover ring-1 ring-white/15 group-hover:ring-white/40 transition-all"
             />
           ) : (
-            <div
-              className={`size-9 sm:size-11 shrink-0 rounded-xl ${
-                isGlass ? "bg-white/20 ring-1 ring-white/30" : "bg-white/10 ring-1 ring-white/15"
-              }`}
-            />
+            <div className="size-9 sm:size-11 shrink-0 rounded-xl bg-white/10 ring-1 ring-white/15" />
           )}
 
           <div className="min-w-0">
-            <p
-              className={`truncate text-xs sm:text-sm font-bold transition-colors ${
-                isGlass
-                  ? "text-white group-hover:text-amber-200 liquid-glass-text-shadow"
-                  : "text-white group-hover:text-emerald-400"
-              }`}
-            >
+            <p className="truncate text-xs sm:text-sm font-bold text-white group-hover:text-emerald-400 transition-colors">
               {title}
             </p>
-            <p
-              className={`truncate text-[10px] sm:text-[11px] ${
-                isGlass ? "text-white/75 font-medium liquid-glass-text-shadow" : "text-white/50"
-              }`}
-            >
+            <p className="truncate text-[10px] sm:text-[11px] text-white/50">
               {subtitle}
             </p>
           </div>
         </div>
 
         {/* Center: Playback Controls */}
-        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
           <button
             type="button"
             onClick={(e) => {
               e.stopPropagation();
               setIsDismissed(true);
             }}
-            className={`transition-colors p-1 ${
-              isGlass ? "text-white/60 hover:text-white" : "text-white/40 hover:text-white"
-            }`}
+            className="text-white/40 hover:text-white transition-colors p-1.5"
             title="Dismiss mini player"
             aria-label="Dismiss"
           >
@@ -147,9 +120,7 @@ export function NetflixMiniPlayer() {
                 });
               }
             }}
-            className={`transition-colors p-1 ${
-              isGlass ? "text-white/80 hover:text-white" : "text-white/70 hover:text-white"
-            }`}
+            className="text-white/70 hover:text-white transition-colors p-1.5"
             title="Previous episode"
             aria-label="Previous episode"
           >
@@ -160,11 +131,7 @@ export function NetflixMiniPlayer() {
           <button
             type="button"
             onClick={handleTogglePlay}
-            className={`grid size-8 sm:size-9 place-items-center rounded-full shadow-md transition-transform hover:scale-110 active:scale-95 ${
-              isGlass
-                ? "bg-white text-slate-950 shadow-[0_4px_14px_rgba(0,0,0,0.3)]"
-                : "bg-white text-black"
-            }`}
+            className="grid size-8 sm:size-9 place-items-center rounded-full bg-white text-black shadow-md transition-transform hover:scale-110 active:scale-95"
             title={isPlaying ? "Pause" : "Play"}
             aria-label={isPlaying ? "Pause" : "Play"}
           >
@@ -186,9 +153,7 @@ export function NetflixMiniPlayer() {
                 });
               }
             }}
-            className={`transition-colors p-1 ${
-              isGlass ? "text-white/80 hover:text-white" : "text-white/70 hover:text-white"
-            }`}
+            className="text-white/70 hover:text-white transition-colors p-1.5"
             title="Next episode"
             aria-label="Next episode"
           >
@@ -200,9 +165,7 @@ export function NetflixMiniPlayer() {
             onClick={(e) => {
               e.stopPropagation();
             }}
-            className={`transition-colors p-1 hidden sm:block ${
-              isGlass ? "text-white/60 hover:text-white" : "text-white/50 hover:text-white"
-            }`}
+            className="hidden sm:block text-white/50 hover:text-white transition-colors p-1"
             title="Repeat"
             aria-label="Repeat"
           >
@@ -211,11 +174,7 @@ export function NetflixMiniPlayer() {
         </div>
 
         {/* Right: Time & Volume */}
-        <div
-          className={`hidden sm:flex items-center gap-3 shrink-0 ${
-            isGlass ? "text-white/75 liquid-glass-text-shadow" : "text-white/60"
-          }`}
-        >
+        <div className="hidden sm:flex items-center gap-3 shrink-0 text-white/60">
           <span className="text-[11px] font-mono tabular-nums">{timeString}</span>
 
           <button
@@ -229,7 +188,7 @@ export function NetflixMiniPlayer() {
             aria-label={isMuted ? "Unmute" : "Mute"}
           >
             {isMuted ? (
-              <VolumeX className="size-4 text-red-400" />
+              <VolumeX className="size-4 text-red-500" />
             ) : (
               <Volume2 className="size-4" />
             )}

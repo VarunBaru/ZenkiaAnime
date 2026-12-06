@@ -16,7 +16,6 @@ const NAV = [
 
 const THEMES: { id: ThemePref; label: string; desc: string }[] = [
   { id: "manga", label: "Manga", desc: "Ink black & screentones" },
-  { id: "glass", label: "Liquid Glass", desc: "Translucent frosted glow" },
   { id: "netflix", label: "Zenkai", desc: "Dark streaming layout" },
   { id: "shonen-jump", label: "Shonen Jump", desc: "Weekly manga magazine style" },
 ];
@@ -322,7 +321,7 @@ export function SiteHeader() {
               <span className="font-mono text-xs font-bold uppercase">Theme Style</span>
               <span className="font-mono text-[10px] text-muted-foreground uppercase">{theme}</span>
             </div>
-            <div className="grid grid-cols-2 gap-1.5">
+            <div className="grid grid-cols-3 gap-1.5">
               {THEMES.map((t) => (
                 <button
                   key={t.id}

@@ -118,14 +118,14 @@ async function request<T>(path: string): Promise<T> {
   let res: Response;
   try {
     const url = `${BASE}${path}`;
-    console.log(`[jikan] requesting: ${url}`);
+    if (import.meta.env.DEV) console.log(`[jikan] requesting: ${url}`);
     res = await enqueueRequest(() =>
       fetch(url, {
         headers: { Accept: "application/json" },
         signal: AbortSignal.timeout(5000), // Reduced timeout to fail faster
       }),
     );
-    console.log(`[jikan] response status: ${res.status} for ${url}`);
+    if (import.meta.env.DEV) console.log(`[jikan] response status: ${res.status} for ${url}`);
   } catch (error) {
     console.warn(
       `[jikan] proxy failed for ${path}:`,

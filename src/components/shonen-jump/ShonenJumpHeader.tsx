@@ -25,7 +25,6 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 const THEMES: { id: ThemePref; label: string; desc: string }[] = [
   { id: "shonen-jump", label: "Shonen Jump", desc: "Weekly manga magazine style" },
   { id: "netflix", label: "Zenkai", desc: "Dark streaming layout" },
-  { id: "glass", label: "Liquid Glass", desc: "Translucent frosted glow" },
   { id: "manga", label: "Manga", desc: "Ink black & screentones" },
 ];
 
@@ -97,6 +96,25 @@ export function ShonenJumpHeader() {
               </div>
 
               <div className="mt-5 space-y-4">
+                {/* Mobile Search */}
+                <form
+                  onSubmit={(e) => {
+                    handleSearch(e);
+                    setMobileDrawerOpen(false);
+                  }}
+                  className="relative"
+                >
+                  <input
+                    type="text"
+                    value={searchTerm}
+                    onChange={(e) => setSearchTerm(e.target.value)}
+                    placeholder="Search Jump anime…"
+                    aria-label="Search anime"
+                    className="w-full rounded-xl border border-white/15 bg-white/5 py-2 pl-9 pr-3 text-sm text-white placeholder-white/40 outline-none focus:border-[#E60012] focus:bg-black/50"
+                  />
+                  <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-white/50" />
+                </form>
+
                 {/* Audio Language Switch */}
                 <div>
                   <p className="mb-2 font-mono text-[11px] font-bold tracking-widest uppercase text-[#FFCC00]">
@@ -247,7 +265,17 @@ export function ShonenJumpHeader() {
         </nav>
 
         {/* Right: Search, Language & Profile / Theme */}
-        <div className="flex items-center gap-2.5 sm:gap-3.5">
+        <div className="flex items-center gap-2 sm:gap-3.5">
+          {/* Mobile Search Icon Link */}
+          <Link
+            to="/search"
+            search={{ q: "", page: 1 }}
+            aria-label="Search anime"
+            className="flex size-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/80 hover:bg-white/10 hover:text-white md:hidden"
+          >
+            <Search className="size-4" />
+          </Link>
+
           {/* Quick Search */}
           <form onSubmit={handleSearch} className="relative hidden md:block w-44 lg:w-56">
             <input

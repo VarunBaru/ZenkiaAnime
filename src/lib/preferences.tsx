@@ -4,17 +4,17 @@ import { createContext, useCallback, useContext, useEffect, useState, type React
  * Two independent global preferences, persisted in localStorage:
  * - Anime language (EN = prefer English dub, JP = prefer Japanese original audio).
  *   This never translates the site UI or titles.
- * - Site style (manga / glass / Netflix) — visual appearance only.
+ * - Site style (manga / Netflix / Shonen Jump) — visual appearance only.
  */
 export type AnimeLanguage = "en" | "jp";
-export type ThemePref = "manga" | "glass" | "netflix" | "shonen-jump";
+export type ThemePref = "manga" | "netflix" | "shonen-jump";
 
 export const LANG_KEY = "animehub:anime-language";
 export const THEME_KEY = "animehub:theme";
 export const THEME_VERSION_KEY = "animehub:theme-v2";
 
 /** Runs before hydration (inlined in <head>) so the right theme paints first. */
-export const THEME_BOOT_SCRIPT = `(function(){try{var v=localStorage.getItem("${THEME_VERSION_KEY}");if(!v){localStorage.setItem("${THEME_KEY}","netflix");localStorage.setItem("${THEME_VERSION_KEY}","true");}var t=localStorage.getItem("${THEME_KEY}")||"netflix";if(t!=="manga"&&t!=="glass"&&t!=="netflix"&&t!=="shonen-jump")t="netflix";var r=document.documentElement;r.classList.add("dark");r.style.colorScheme="dark";r.classList.remove("theme-manga","theme-glass","theme-netflix","theme-shonen-jump");r.classList.add("theme-"+t);}catch(e){}})();`;
+export const THEME_BOOT_SCRIPT = `(function(){try{var v=localStorage.getItem("${THEME_VERSION_KEY}");if(!v){localStorage.setItem("${THEME_KEY}","netflix");localStorage.setItem("${THEME_VERSION_KEY}","true");}var t=localStorage.getItem("${THEME_KEY}")||"netflix";if(t!=="manga"&&t!=="netflix"&&t!=="shonen-jump")t="netflix";var r=document.documentElement;r.classList.add("dark");r.style.colorScheme="dark";r.classList.remove("theme-manga","theme-glass","theme-netflix","theme-shonen-jump");r.classList.add("theme-"+t);}catch(e){}})();`;
 
 type Ctx = {
   language: AnimeLanguage;
@@ -56,7 +56,7 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
         setThemeState("netflix");
       } else {
         const t = localStorage.getItem(THEME_KEY);
-        if (t === "manga" || t === "glass" || t === "netflix" || t === "shonen-jump") {
+        if (t === "manga" || t === "netflix" || t === "shonen-jump") {
           setThemeState(t);
         } else {
           localStorage.setItem(THEME_KEY, "netflix");

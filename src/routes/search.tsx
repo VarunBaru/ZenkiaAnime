@@ -15,13 +15,13 @@ export const Route = createFileRoute("/search")({
   }),
   head: () => ({
     meta: [
-      { title: "Search anime titles — AnimeHub" },
+      { title: "Search anime titles — Zenkia Anime" },
       {
         name: "description",
         content: "Search thousands of anime by title, then save results to your watchlist.",
       },
-      { property: "og:title", content: "Search anime — AnimeHub" },
-      { property: "og:description", content: "Find any anime by title in the AnimeHub catalogue." },
+      { property: "og:title", content: "Search anime — Zenkia Anime" },
+      { property: "og:description", content: "Find any anime by title in the Zenkia Anime catalogue." },
     ],
   }),
   component: SearchPage,

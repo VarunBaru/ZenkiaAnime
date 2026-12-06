@@ -13,18 +13,18 @@ import { useEffect, type ReactNode } from "react";
 import { Toaster } from "@/components/ui/sonner";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-import { useAuth } from "@/hooks/useAuth";
+import { AuthProvider, useAuth } from "@/hooks/useAuth";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { LoadingScreen } from "@/components/LoadingScreen";
 import { PreferencesProvider, THEME_BOOT_SCRIPT, usePreferences } from "@/lib/preferences";
 import { NetflixSidebar } from "@/components/netflix/NetflixSidebar";
 import { NetflixHeaderBar } from "@/components/netflix/NetflixHeaderBar";
 import { NetflixMiniPlayer } from "@/components/netflix/NetflixMiniPlayer";
 import { ShonenJumpHeader } from "@/components/shonen-jump/ShonenJumpHeader";
-import { LiquidGlassHeader } from "@/components/liquid-glass/LiquidGlassHeader";
 
 function NotFoundComponent() {
   return (
@@ -190,7 +190,7 @@ function AppLayout() {
         </aside>
         <div className="flex-1 min-w-0 flex flex-col min-h-screen">
           <NetflixHeaderBar />
-          <main className="flex-1 px-4 py-6 sm:px-8 lg:px-10 pb-36 max-w-[1800px] w-full mx-auto">
+          <main className="flex-1 px-3 py-4 sm:px-8 lg:px-10 pb-28 sm:pb-36 max-w-[1800px] w-full mx-auto">
             <Outlet />
           </main>
           <SiteFooter />
@@ -204,34 +204,7 @@ function AppLayout() {
     return (
       <div className="min-h-screen w-full bg-[#0c0d12] text-white flex flex-col relative selection:bg-[#E60012] selection:text-white">
         <ShonenJumpHeader />
-        <main className="flex-1 px-4 py-6 sm:px-8 lg:px-12 pb-36 max-w-[1700px] w-full mx-auto">
-          <Outlet />
-        </main>
-        <SiteFooter />
-        <NetflixMiniPlayer />
-      </div>
-    );
-  }
-
-  if (theme === "glass") {
-    return (
-      <div className="min-h-screen w-full text-white flex flex-col relative selection:bg-white selection:text-black overflow-x-hidden">
-        {/* Soft Golden Sunset & Cloud Refraction Glow Orbs */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none fixed -top-32 right-1/4 size-[650px] rounded-full bg-gradient-to-br from-amber-400/25 via-orange-500/15 to-transparent blur-[140px]"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none fixed top-1/3 -left-32 size-[700px] rounded-full bg-gradient-to-tr from-sky-400/20 via-indigo-500/15 to-transparent blur-[150px]"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none fixed bottom-10 right-10 size-[600px] rounded-full bg-gradient-to-tl from-purple-500/15 via-rose-500/10 to-transparent blur-[140px]"
-        />
-
-        <LiquidGlassHeader />
-        <main className="flex-1 px-4 py-6 sm:px-8 lg:px-12 pb-36 max-w-[1600px] w-full mx-auto relative z-10">
+        <main className="flex-1 px-3 py-4 sm:px-8 lg:px-12 pb-28 sm:pb-36 max-w-[1700px] w-full mx-auto">
           <Outlet />
         </main>
         <SiteFooter />
@@ -257,14 +230,16 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <PreferencesProvider>
-        <AuthSync />
-        <ServiceWorkerRegistration />
-        <AuthGate>
-          <AppLayout />
-        </AuthGate>
-        <Toaster />
-      </PreferencesProvider>
+      <AuthProvider>
+        <PreferencesProvider>
+          <AuthSync />
+          <ServiceWorkerRegistration />
+          <AuthGate>
+            <AppLayout />
+          </AuthGate>
+          <Toaster />
+        </PreferencesProvider>
+      </AuthProvider>
     </QueryClientProvider>
   );
 }
@@ -284,13 +259,7 @@ function AuthGate({ children }: { children: ReactNode }) {
   }, [loading, user, isAuthPage, router]);
 
   if (!isAuthPage && (loading || !user)) {
-    return (
-      <div className="grid min-h-screen place-items-center px-4" role="status" aria-live="polite">
-        <p className="font-mono text-xs tracking-widest text-muted-foreground uppercase">
-          Checking your account…
-        </p>
-      </div>
-    );
+    return <LoadingScreen label={loading ? "Powering up Zenkai…" : "Opening sign-in…"} />;
   }
 
   return children;

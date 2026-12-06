@@ -1,18 +1,8 @@
 import { Link } from "@tanstack/react-router";
-import { usePreferences } from "@/lib/preferences";
 
 export function SiteFooter() {
-  const { theme } = usePreferences();
-  const isGlass = theme === "glass";
-
   return (
-    <footer
-      className={
-        isGlass
-          ? "liquid-glass-surface mx-4 sm:mx-8 lg:mx-12 mb-8 mt-16 rounded-[2rem] relative z-10"
-          : "mt-16 border-t-[3px] border-border bg-card"
-      }
-    >
+    <footer className="mt-16 border-t-[3px] border-border bg-card">
       <div className="mx-auto flex max-w-[1500px] flex-col items-center justify-between gap-6 px-4 py-10 sm:px-6 lg:flex-row">
         <Link to="/" aria-label="Zenkia Anime home" className="inline-flex items-center">
           <img

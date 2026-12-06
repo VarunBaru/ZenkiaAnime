@@ -15,7 +15,7 @@ function Segment<T extends string>({
   showText?: boolean | undefined;
 }) {
   return (
-    <div role="radiogroup" aria-label={label} className="ink-panel-sm inline-flex bg-card">
+    <div role="radiogroup" aria-label={label} className="ink-panel-sm inline-flex flex-wrap bg-card">
       {options.map((o) => {
         const active = o.value === value;
         return (
@@ -65,7 +65,6 @@ export function ThemeToggle({ showText }: { showText?: boolean }) {
   const opts: { value: ThemePref; text: string }[] = [
     { value: "shonen-jump", text: "Shonen Jump" },
     { value: "netflix", text: "Zenkai" },
-    { value: "glass", text: "Liquid Glass" },
     { value: "manga", text: "Manga" },
   ];
   return (
@@ -94,7 +93,6 @@ export function ThemeSelect() {
       >
         <option value="shonen-jump">Shonen Jump</option>
         <option value="netflix">Zenkai (Netflix)</option>
-        <option value="glass">Liquid Glass</option>
         <option value="manga">Manga</option>
       </select>
     </label>

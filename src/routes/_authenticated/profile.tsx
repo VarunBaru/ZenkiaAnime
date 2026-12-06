@@ -16,7 +16,6 @@ import {
   removeFavorite,
   removeFromWatchlist,
   setWatchlistStatus,
-  updateProfileSettings,
   watchlistQuery,
 } from "@/lib/library";
 import { supabase } from "@/integrations/supabase/client";
@@ -100,7 +99,7 @@ function ProfilePage() {
   const hasError = list.isError || history.isError || favorites.isError;
 
   return (
-    <div className="mx-auto max-w-[1100px] space-y-8 px-4 py-8 sm:px-6">
+    <div>
       <ProfileHeader profile={profile.data ?? null} onEdit={() => setEditOpen(true)} />
       <EditProfileModal
         open={editOpen}
@@ -108,161 +107,169 @@ function ProfilePage() {
         profile={profile.data ?? null}
       />
 
-      <ProfileFinder />
-      <section className="ink-panel p-4 sm:p-5">
-        <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="min-w-0">
-            <SectionTitle title="Appearance" />
-            <p className="text-sm text-muted-foreground">Choose how Zenkia Anime looks on your devices.</p>
+      <div className="mx-auto max-w-[1100px] space-y-8 px-1 py-6 sm:px-6 sm:py-8">
+        <ProfileFinder />
+        <section className="ink-panel p-4 sm:p-5">
+          <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="min-w-0">
+              <SectionTitle title="Appearance" />
+              <p className="text-sm text-muted-foreground">Choose how Zenkia Anime looks on your devices.</p>
+            </div>
+            <ThemeToggle showText />
           </div>
-          <ThemeToggle showText />
-        </div>
-      </section>
+        </section>
 
-      <section>
-        <SectionTitle title="Your anime stats" />
-        {hasError ? (
-          <ErrorState message="Some profile data couldn't be loaded." onRetry={refresh} />
-        ) : (
-          <StatsDashboard
-            watchlist={rows}
-            history={history.data ?? []}
-            favorites={favoriteRows}
-            isPending={isLoading}
-          />
-        )}
-      </section>
+        <section>
+          <SectionTitle title="Your anime stats" />
+          {hasError ? (
+            <ErrorState message="Some profile data couldn't be loaded." onRetry={refresh} />
+          ) : (
+            <StatsDashboard
+              watchlist={rows}
+              history={history.data ?? []}
+              favorites={favoriteRows}
+              isPending={isLoading}
+            />
+          )}
+        </section>
 
-      <section id="my-anime-library" className="scroll-mt-6">
-        <SectionTitle title="My anime library" />
-        <Tabs value={section} onValueChange={(value) => setSection(value as LibrarySection)}>
-          <TabsList className="mb-4 grid h-auto w-full grid-cols-2 gap-2 bg-transparent p-0 sm:grid-cols-3 lg:grid-cols-6">
-            {(
-              [
-                "watching",
-                "completed",
-                "planned",
-                "on_hold",
-                "dropped",
-                "favorites",
-              ] as LibrarySection[]
-            ).map((item) => (
-              <TabsTrigger
-                key={item}
-                value={item}
-                className="min-h-11 min-w-0 whitespace-normal rounded-none border-2 border-border px-2 py-2 text-center font-mono text-[10px] leading-tight tracking-wide uppercase data-[state=active]:bg-accent data-[state=active]:text-accent-foreground data-[state=active]:underline data-[state=active]:underline-offset-4 data-[state=active]:shadow-none sm:px-3 sm:tracking-widest"
-              >
-                {item === "on_hold"
-                  ? "On hold"
-                  : item === "planned"
-                    ? "Plan to watch"
-                    : item === "watching"
-                      ? "Watching"
-                      : item}
-              </TabsTrigger>
-            ))}
-          </TabsList>
-          <TabsContent value={section}>
-            {hasError ? (
-              <ErrorState message="Your library couldn't be loaded." onRetry={refresh} />
-            ) : (
-              <AnimeLibraryGrid
-                section={section}
-                rows={rows}
-                favorites={new Set(favoriteRows.map((row) => row.mal_id))}
-                history={history.data ?? []}
-                isPending={isLoading}
-                onRemove={(id) =>
-                  section === "favorites" ? favorite.mutate(id) : remove.mutate(id)
-                }
-                onToggleFavorite={(id) => favorite.mutate(id)}
-                onStatus={(id, next) => {
-                  if (rows.some((row) => row.mal_id === id)) status.mutate({ malId: id, next });
-                  else {
-                    const item = favoriteRows.find((row) => row.mal_id === id);
-                    if (item && user)
-                      void addFavoriteToWatchlist(user.id, item, next)
-                        .then(refresh)
-                        .catch(() => toast.error("Could not add anime to your library."));
+        <section id="my-anime-library" className="scroll-mt-6">
+          <SectionTitle title="My anime library" />
+          <Tabs value={section} onValueChange={(value) => setSection(value as LibrarySection)}>
+            <TabsList className="mb-4 grid h-auto w-full grid-cols-3 gap-2 bg-transparent p-0 sm:grid-cols-3 lg:grid-cols-6">
+              {(
+                [
+                  "watching",
+                  "completed",
+                  "planned",
+                  "on_hold",
+                  "dropped",
+                  "favorites",
+                ] as LibrarySection[]
+              ).map((item) => (
+                <TabsTrigger
+                  key={item}
+                  value={item}
+                  className="min-h-11 min-w-0 whitespace-normal rounded-none border-2 border-border px-2 py-2 text-center font-mono text-[10px] leading-tight tracking-wide uppercase data-[state=active]:bg-accent data-[state=active]:text-accent-foreground data-[state=active]:underline data-[state=active]:underline-offset-4 data-[state=active]:shadow-none sm:px-3 sm:tracking-widest"
+                >
+                  {item === "on_hold"
+                    ? "On hold"
+                    : item === "planned"
+                      ? "Plan to watch"
+                      : item === "watching"
+                        ? "Watching"
+                        : item}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+            <TabsContent value={section}>
+              {hasError ? (
+                <ErrorState message="Your library couldn't be loaded." onRetry={refresh} />
+              ) : (
+                <AnimeLibraryGrid
+                  section={section}
+                  rows={rows}
+                  favorites={new Set(favoriteRows.map((row) => row.mal_id))}
+                  history={history.data ?? []}
+                  isPending={isLoading}
+                  onRemove={(id) =>
+                    section === "favorites" ? favorite.mutate(id) : remove.mutate(id)
                   }
-                }}
-              />
-            )}
-          </TabsContent>
-        </Tabs>
-      </section>
+                  onToggleFavorite={(id) => favorite.mutate(id)}
+                  onStatus={(id, next) => {
+                    if (rows.some((row) => row.mal_id === id)) status.mutate({ malId: id, next });
+                    else {
+                      const item = favoriteRows.find((row) => row.mal_id === id);
+                      if (item && user)
+                        void addFavoriteToWatchlist(user.id, item, next)
+                          .then(refresh)
+                          .catch(() => toast.error("Could not add anime to your library."));
+                    }
+                  }}
+                />
+              )}
+            </TabsContent>
+          </Tabs>
+        </section>
 
-      <section>
-        <SectionTitle title="Continue watching" />
-        {history.isPending ? (
-          <PanelSkeleton className="h-28" />
-        ) : history.isError ? (
-          <ErrorState
-            message="Viewing activity couldn't be loaded."
-            onRetry={() => void history.refetch()}
-          />
-        ) : latest.length === 0 ? (
-          <EmptyState
-            title="No viewing activity yet"
-            message="Your real episode progress will appear here when you watch through the Zenkia player."
-          />
-        ) : (
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {latest.map((row) => {
-              const episode = row.episode_number ?? 1;
-              const percent = Math.max(0, Math.min(100, row.progress_percent ?? 0));
-              return (
-                <article key={row.mal_id} className="ink-panel-sm flex gap-3 bg-card p-3">
-                  {row.image_url && (
-                    <img src={row.image_url} alt="" className="aspect-2/3 w-14 object-cover" />
-                  )}
-                  <div className="min-w-0 flex-1">
-                    <p className="line-clamp-2 font-display">{row.title}</p>
-                    <p className="mt-1 font-mono text-[10px] text-muted-foreground">
-                      Episode {episode}
-                      {row.total_episodes ? ` / ${row.total_episodes}` : ""}
-                    </p>
-                    <div className="mt-2 h-1.5 bg-muted">
-                      <div className="h-full bg-accent" style={{ width: `${percent}%` }} />
+        <section>
+          <SectionTitle title="Continue watching" />
+          {history.isPending ? (
+            <PanelSkeleton className="h-28" />
+          ) : history.isError ? (
+            <ErrorState
+              message="Viewing activity couldn't be loaded."
+              onRetry={() => void history.refetch()}
+            />
+          ) : latest.length === 0 ? (
+            <EmptyState
+              title="No viewing activity yet"
+              message="Your real episode progress will appear here when you watch through the Zenkia player."
+            />
+          ) : (
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {latest.map((row) => {
+                const episode = row.episode_number ?? 1;
+                const percent = Math.max(0, Math.min(100, row.progress_percent ?? 0));
+                return (
+                  <article key={row.mal_id} className="ink-panel-sm flex gap-3 bg-card p-3">
+                    {row.image_url && (
+                      <img
+                        src={row.image_url}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                        className="aspect-2/3 w-14 object-cover"
+                      />
+                    )}
+                    <div className="min-w-0 flex-1">
+                      <p className="line-clamp-2 font-display">{row.title}</p>
+                      <p className="mt-1 font-mono text-[10px] text-muted-foreground">
+                        Episode {episode}
+                        {row.total_episodes ? ` / ${row.total_episodes}` : ""}
+                      </p>
+                      <div className="mt-2 h-1.5 bg-muted">
+                        <div className="h-full bg-accent" style={{ width: `${percent}%` }} />
+                      </div>
+                      <Link
+                        to="/watch/$animeId/$episodeNumber"
+                        params={{ animeId: String(row.mal_id), episodeNumber: String(episode) }}
+                        className="mt-3 inline-flex items-center gap-1 font-mono text-[10px] uppercase text-accent"
+                      >
+                        <Play className="size-3" /> Resume
+                      </Link>
                     </div>
-                    <Link
-                      to="/watch/$animeId/$episodeNumber"
-                      params={{ animeId: String(row.mal_id), episodeNumber: String(episode) }}
-                      className="mt-3 inline-flex items-center gap-1 font-mono text-[10px] uppercase text-accent"
-                    >
-                      <Play className="size-3" /> Resume
-                    </Link>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        )}
-      </section>
+                  </article>
+                );
+              })}
+            </div>
+          )}
+        </section>
 
-      <section>
-        <SectionTitle title="Achievements" />
-        <AchievementsBadges
-          achievements={achievements.data ?? []}
-          isPending={achievements.isPending}
+        <section>
+          <SectionTitle title="Achievements" />
+          <AchievementsBadges
+            achievements={achievements.data ?? []}
+            isPending={achievements.isPending}
+          />
+        </section>
+
+        <DangerZone
+          onSignOut={() => leaveProfile({ to: "/auth", replace: true })}
+          onSignUp={() => leaveProfile({ to: "/signup", replace: true })}
+          onDelete={async () => {
+            try {
+              await deleteAccount();
+              await supabase.auth.signOut({ scope: "local" });
+              queryClient.clear();
+              toast.success("Your account and its data were permanently deleted");
+              await navigate({ to: "/", replace: true });
+            } catch (error) {
+              toast.error(error instanceof Error ? error.message : "Couldn't delete your account.");
+            }
+          }}
         />
-      </section>
-
-      <DangerZone
-        onSignOut={() => leaveProfile({ to: "/auth", replace: true })}
-        onSignUp={() => leaveProfile({ to: "/signup", replace: true })}
-        onDelete={async () => {
-          try {
-            await deleteAccount();
-            await supabase.auth.signOut({ scope: "local" });
-            queryClient.clear();
-            toast.success("Your account and its data were permanently deleted");
-            await navigate({ to: "/", replace: true });
-          } catch (error) {
-            toast.error(error instanceof Error ? error.message : "Couldn't delete your account.");
-          }
-        }}
-      />
+      </div>
     </div>
   );
 
@@ -280,6 +287,7 @@ function ProfilePage() {
 function SectionTitle({ title }: { title: string }) {
   return <h2 className="mb-4 font-display text-xl sm:text-2xl">{title}</h2>;
 }
+
 function DangerZone({
   onDelete,
   onSignOut,

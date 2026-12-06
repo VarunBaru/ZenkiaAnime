@@ -60,7 +60,7 @@ export function NetflixHeaderBar() {
             </button>
           </SheetTrigger>
           <SheetContent side="left" className="w-72 border-r border-white/10 bg-[#0a0a0e] p-0 text-white">
-            <NetflixSidebar />
+            <NetflixSidebar onNavigate={() => setMobileDrawerOpen(false)} />
           </SheetContent>
         </Sheet>
         <Link to="/" className="font-black text-xl tracking-tighter text-[#E50914]">
@@ -138,8 +138,8 @@ export function NetflixHeaderBar() {
                         {theme === "netflix" ? "Zenkai" : theme}
                       </span>
                     </div>
-                    <div className="grid grid-cols-2 gap-1 rounded-xl bg-black/50 p-1 border border-white/5">
-                      {(["netflix", "shonen-jump", "glass", "manga"] as const).map((t) => (
+                    <div className="grid grid-cols-3 gap-1 rounded-xl bg-black/50 p-1 border border-white/5">
+                      {(["netflix", "shonen-jump", "manga"] as const).map((t) => (
                         <button
                           key={t}
                           type="button"
@@ -154,9 +154,7 @@ export function NetflixHeaderBar() {
                             ? "Zenkai"
                             : t === "shonen-jump"
                               ? "Jump"
-                              : t === "glass"
-                                ? "Glass"
-                                : "Manga"}
+                              : "Manga"}
                         </button>
                       ))}
                     </div>
@@ -225,8 +223,8 @@ export function NetflixHeaderBar() {
                         {theme === "netflix" ? "Zenkai" : theme}
                       </span>
                     </div>
-                    <div className="grid grid-cols-2 gap-1 rounded-xl bg-black/50 p-1 border border-white/5">
-                      {(["netflix", "shonen-jump", "glass", "manga"] as const).map((t) => (
+                    <div className="grid grid-cols-3 gap-1 rounded-xl bg-black/50 p-1 border border-white/5">
+                      {(["netflix", "shonen-jump", "manga"] as const).map((t) => (
                         <button
                           key={t}
                           type="button"
@@ -244,9 +242,7 @@ export function NetflixHeaderBar() {
                             ? "Zenkai"
                             : t === "shonen-jump"
                               ? "Jump"
-                              : t === "glass"
-                                ? "Glass"
-                                : "Manga"}
+                              : "Manga"}
                         </button>
                       ))}
                     </div>

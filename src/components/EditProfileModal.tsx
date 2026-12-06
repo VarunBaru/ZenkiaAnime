@@ -137,7 +137,7 @@ export function EditProfileModal({
         if (!v) onClose();
       }}
     >
-      <DialogContent className="max-w-lg rounded-none border-2 border-border bg-background p-0 sm:rounded-none">
+      <DialogContent className="max-h-[90dvh] w-[calc(100vw-1.5rem)] max-w-lg overflow-y-auto rounded-none border-2 border-border bg-background p-0 sm:rounded-none">
         <DialogHeader className="border-b-2 border-border py-5 pr-10 pl-4 sm:px-6">
           <DialogTitle className="font-display text-xl">Edit Profile</DialogTitle>
           <DialogDescription className="font-mono text-[10px] tracking-widest uppercase text-muted-foreground">

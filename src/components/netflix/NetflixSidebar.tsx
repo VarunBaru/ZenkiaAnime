@@ -17,7 +17,7 @@ import { usePreferences } from "@/lib/preferences";
 import { useAuth } from "@/hooks/useAuth";
 import { DownloadsModal } from "./DownloadsModal";
 
-export function NetflixSidebar() {
+export function NetflixSidebar({ onNavigate }: { onNavigate?: () => void }) {
   const navigate = useNavigate();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const searchStr = useRouterState({ select: (s) => s.location.searchStr });
@@ -30,6 +30,7 @@ export function NetflixSidebar() {
     e.preventDefault();
     const q = searchTerm.trim();
     if (!q) return;
+    onNavigate?.();
     navigate({ to: "/search", search: { q, page: 1 } });
   };
 
@@ -74,6 +75,7 @@ export function NetflixSidebar() {
             <nav className="space-y-1">
               <Link
                 to="/"
+                onClick={onNavigate}
                 className={`flex items-center gap-3 rounded-xl px-3.5 py-2 text-xs font-medium transition-all ${
                   isHomeActive
                     ? "bg-white/15 text-white shadow-sm"
@@ -87,6 +89,7 @@ export function NetflixSidebar() {
               <Link
                 to="/browse"
                 search={{ genre: "", type: "", order: "popularity", page: 1 }}
+                onClick={onNavigate}
                 className={`flex items-center gap-3 rounded-xl px-3.5 py-2 text-xs font-medium transition-all ${
                   isNewAndPopular
                     ? "bg-white/15 text-white shadow-sm"
@@ -100,6 +103,7 @@ export function NetflixSidebar() {
               <Link
                 to="/browse"
                 search={{ genre: "", type: "tv", order: "popularity", page: 1 }}
+                onClick={onNavigate}
                 className={`flex items-center gap-3 rounded-xl px-3.5 py-2 text-xs font-medium transition-all ${
                   isTvShows
                     ? "bg-white/15 text-white shadow-sm"
@@ -113,6 +117,7 @@ export function NetflixSidebar() {
               <Link
                 to="/browse"
                 search={{ genre: "", type: "movie", order: "popularity", page: 1 }}
+                onClick={onNavigate}
                 className={`flex items-center gap-3 rounded-xl px-3.5 py-2 text-xs font-medium transition-all ${
                   isMovies
                     ? "bg-white/15 text-white shadow-sm"
@@ -125,6 +130,7 @@ export function NetflixSidebar() {
 
               <Link
                 to="/watchlist"
+                onClick={onNavigate}
                 className={`flex items-center gap-3 rounded-xl px-3.5 py-2 text-xs font-medium transition-all ${
                   isWatchlist
                     ? "bg-white/15 text-white shadow-sm"
@@ -190,6 +196,7 @@ export function NetflixSidebar() {
               <Link
                 to="/browse"
                 search={{ genre: "", type: "", order: "latest", page: 1 }}
+                onClick={onNavigate}
                 className={`flex items-center gap-3 rounded-xl px-3.5 py-2 text-xs font-medium transition-all ${
                   isRecentlyAdded
                     ? "bg-white/15 text-white shadow-sm"
@@ -202,6 +209,7 @@ export function NetflixSidebar() {
 
               <Link
                 to="/watchlist"
+                onClick={onNavigate}
                 className={`flex items-center gap-3 rounded-xl px-3.5 py-2 text-xs font-medium transition-all ${
                   isWatchlist
                     ? "bg-white/15 text-white shadow-sm"
@@ -214,7 +222,10 @@ export function NetflixSidebar() {
 
               <button
                 type="button"
-                onClick={() => setDownloadsOpen(true)}
+                onClick={() => {
+                  onNavigate?.();
+                  setDownloadsOpen(true);
+                }}
                 className="flex w-full items-center gap-3 rounded-xl px-3.5 py-2 text-left text-xs font-medium text-white/65 transition-all hover:bg-white/5 hover:text-white"
               >
                 <Download className="size-4 shrink-0" />
@@ -223,6 +234,7 @@ export function NetflixSidebar() {
 
               <Link
                 to={user ? "/profile" : "/auth"}
+                onClick={onNavigate}
                 className={`flex items-center gap-3 rounded-xl px-3.5 py-2 text-xs font-medium transition-all ${
                   isProfile
                     ? "bg-white/15 text-white shadow-sm"

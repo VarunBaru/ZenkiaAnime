@@ -15,13 +15,13 @@ export const Route = createFileRoute("/browse")({
   }),
   head: () => ({
     meta: [
-      { title: "Browse anime by genre and type — AnimeHub" },
+      { title: "Browse anime by genre and type — Zenkia Anime" },
       {
         name: "description",
         content:
           "Filter the anime catalogue by genre, format and ranking. Save anything you like to your watchlist.",
       },
-      { property: "og:title", content: "Browse anime — AnimeHub" },
+      { property: "og:title", content: "Browse anime — Zenkia Anime" },
       {
         property: "og:description",
         content: "Filter thousands of anime by genre, format and popularity.",
@@ -69,7 +69,7 @@ function BrowsePage() {
     <div className="mx-auto max-w-[1500px] px-4 py-8 sm:px-6">
       <h1 className="font-display text-3xl tracking-tight sm:text-4xl">Browse the catalogue</h1>
       <p className="mt-2 max-w-[52ch] text-sm text-muted-foreground">
-        Filter by genre and format. Everything links out to official sources — AnimeHub never hosts
+        Filter by genre and format. Everything links out to official sources — Zenkia Anime never hosts
         episodes.
       </p>
 

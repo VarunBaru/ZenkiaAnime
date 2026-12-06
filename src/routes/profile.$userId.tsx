@@ -3,11 +3,13 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { AchievementsBadges } from "@/components/AchievementsBadges";
 import { EmptyState, ErrorState, PanelSkeleton } from "@/components/states";
+import { usePreferences } from "@/lib/preferences";
 
 export const Route = createFileRoute("/profile/$userId")({ component: PublicProfilePage });
 
 function PublicProfilePage() {
   const { userId } = Route.useParams();
+  const { theme } = usePreferences();
   const profile = useQuery({
     queryKey: ["public-profile", userId],
     queryFn: async () => {
@@ -71,11 +73,18 @@ function PublicProfilePage() {
       </main>
     );
   const p = profile.data;
+  const breakoutClass =
+    theme === "netflix"
+      ? "-mx-3 -mt-4 sm:-mx-8 lg:-mx-10"
+      : theme === "shonen-jump"
+        ? "-mx-3 -mt-4 sm:-mx-8 lg:-mx-12"
+        : "";
+
   return (
-    <main className="mx-auto max-w-5xl space-y-8 px-4 py-8 sm:px-6">
-      <section className="ink-panel overflow-hidden">
+    <div>
+      <section className={`${breakoutClass} border-b border-border/60 bg-card/40`}>
         <div
-          className="h-40 bg-gradient-to-br from-accent/50 via-purple-500/30 to-blue-500/30"
+          className="relative h-52 w-full overflow-hidden bg-gradient-to-br from-accent/50 via-purple-500/30 to-blue-500/30 sm:h-72 lg:h-80"
           style={
             p.banner_url
               ? {
@@ -85,9 +94,11 @@ function PublicProfilePage() {
                 }
               : undefined
           }
-        />
-        <div className="relative -mt-12 flex flex-wrap items-end gap-4 px-4 pb-5 sm:-mt-16 sm:px-6">
-          <div className="size-24 overflow-hidden border-4 border-card bg-muted sm:size-28">
+        >
+          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/25 to-black/25" />
+        </div>
+        <div className="relative z-10 mx-auto -mt-12 flex max-w-[1100px] flex-wrap items-end gap-4 px-4 pb-6 sm:-mt-16 sm:px-6">
+          <div className="size-24 overflow-hidden rounded-xl border-4 border-background bg-muted shadow-xl sm:size-28">
             {p.avatar_url ? (
               <img src={p.avatar_url} alt="" className="size-full object-cover" />
             ) : (
@@ -96,19 +107,20 @@ function PublicProfilePage() {
               </div>
             )}
           </div>
-          <div className="pb-1">
-            <h1 className="font-display text-3xl">{p.username || "Anime Fan"}</h1>
+          <div className="min-w-0 flex-1 pb-1">
+            <h1 className="truncate font-display text-2xl sm:text-3xl lg:text-4xl">{p.username || "Anime Fan"}</h1>
             <p className="mt-1 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-              Zenkia member · Joined{" "}
+              Zenkai member · Joined{" "}
               {new Date(p.created_at).toLocaleDateString(undefined, {
                 year: "numeric",
                 month: "short",
               })}
             </p>
           </div>
-          {p.bio && <p className="w-full text-sm text-muted-foreground">{p.bio}</p>}
+          {p.bio && <p className="w-full text-sm leading-relaxed text-muted-foreground">{p.bio}</p>}
         </div>
       </section>
+      <div className="mx-auto max-w-[1100px] space-y-8 px-1 py-6 sm:px-6 sm:py-8">
       <section>
         <h2 className="mb-4 font-display text-2xl">Favorite anime</h2>
         {favorites.isPending ? (
@@ -132,6 +144,7 @@ function PublicProfilePage() {
                       src={item.image_url}
                       alt={item.title}
                       loading="lazy"
+                      decoding="async"
                       className="size-full object-cover"
                     />
                   )}
@@ -154,6 +167,7 @@ function PublicProfilePage() {
           isPending={achievements.isPending}
         />
       </section>
-    </main>
+      </div>
+    </div>
   );
 }

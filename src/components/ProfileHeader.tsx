@@ -21,6 +21,7 @@ export function ProfileHeader({
   onEdit: () => void;
 }) {
   const { user } = useAuth();
+  const { theme } = usePreferences();
   const [copied, setCopied] = useState(false);
   const username = profile?.username || user?.user_metadata?.["display_name"] || "Anime Fan";
   const avatarUrl = profile?.avatar_url || user?.user_metadata?.["avatar_url"] || null;
@@ -47,10 +48,19 @@ export function ProfileHeader({
     setTimeout(() => setCopied(false), 2000);
   };
 
+  // Break out of theme <main> horizontal & top padding so banner reaches every edge
+  const breakoutClass =
+    theme === "netflix"
+      ? "-mx-3 -mt-4 sm:-mx-8 lg:-mx-10"
+      : theme === "shonen-jump"
+        ? "-mx-3 -mt-4 sm:-mx-8 lg:-mx-12"
+        : "";
+
   return (
-    <div className="ink-panel overflow-hidden">
+    <header className={`${breakoutClass} border-b border-border/60 bg-card/40`}>
+      {/* Full-width edge-to-edge banner */}
       <div
-        className="relative h-40 sm:h-56 bg-gradient-to-br from-accent/40 via-purple-500/30 to-blue-500/20"
+        className="relative h-52 w-full overflow-hidden bg-gradient-to-br from-accent/45 via-purple-600/30 to-indigo-900/40 sm:h-72 lg:h-80"
         style={
           bannerUrl
             ? {
@@ -61,20 +71,22 @@ export function ProfileHeader({
             : undefined
         }
       >
-        <div className="absolute inset-0 bg-black/40" />
-        <div className="absolute top-4 right-4 flex items-center gap-2">
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/25 to-black/30" />
+        <div className="mx-auto flex h-full max-w-[1200px] items-start justify-end px-4 pt-4 sm:px-6 sm:pt-5">
           <button
+            type="button"
             onClick={onEdit}
-            className="ink-panel-sm ink-press bg-card/90 px-3 py-1.5 font-mono text-[10px] font-bold tracking-widest uppercase"
+            className="ink-panel-sm ink-press relative z-10 inline-flex items-center gap-1.5 bg-card/90 px-3.5 py-2 font-mono text-[10px] font-bold tracking-widest uppercase backdrop-blur-md"
           >
-            <Edit2 className="mr-1 inline size-3" /> Edit profile
+            <Edit2 className="size-3.5" /> Edit profile
           </button>
         </div>
       </div>
 
-      <div className="relative -mt-12 px-5 pb-5 sm:-mt-16 sm:px-6">
+      {/* Aligned profile identity & quick actions */}
+      <div className="relative z-10 mx-auto -mt-12 max-w-[1100px] px-4 pb-6 sm:-mt-16 sm:px-6">
         <div className="flex flex-wrap items-end gap-4">
-          <div className="size-24 shrink-0 overflow-hidden border-4 border-card bg-muted sm:size-28">
+          <div className="size-24 shrink-0 overflow-hidden rounded-xl border-4 border-background bg-muted shadow-xl sm:size-28">
             {avatarUrl ? (
               <img src={avatarUrl} alt={username} className="size-full object-cover" />
             ) : (
@@ -84,7 +96,7 @@ export function ProfileHeader({
             )}
           </div>
           <div className="min-w-0 flex-1 pb-1">
-            <h1 className="font-display text-2xl sm:text-3xl">{username}</h1>
+            <h1 className="truncate font-display text-2xl sm:text-3xl lg:text-4xl">{username}</h1>
             <p className="mt-1 font-mono text-[10px] tracking-widest text-muted-foreground uppercase">
               ID: {profile?.id.slice(0, 8)}…
               {joinDate ? ` · Joined ${joinDate}` : ""}
@@ -92,11 +104,11 @@ export function ProfileHeader({
           </div>
         </div>
 
-        {bio && <p className="mt-3 max-w-3xl text-sm text-muted-foreground">{bio}</p>}
+        {bio && <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">{bio}</p>}
 
-        <div className="mt-4 flex flex-wrap items-center gap-3">
+        <div className="mt-4 flex flex-wrap items-center gap-2.5 sm:gap-3">
           <span
-            className={`inline-flex items-center gap-1.5 border-2 px-2.5 py-1 font-mono text-[10px] font-bold tracking-widest uppercase ${
+            className={`inline-flex items-center gap-1.5 border-2 px-2.5 py-1.5 font-mono text-[10px] font-bold tracking-widest uppercase ${
               isPublic ? "border-emerald-500/60 text-emerald-400" : "border-border text-muted-foreground"
             }`}
           >
@@ -104,6 +116,7 @@ export function ProfileHeader({
             {isPublic ? "Public" : "Private"}
           </span>
           <button
+            type="button"
             onClick={copyLink}
             className="ink-panel-sm ink-press inline-flex items-center gap-1.5 bg-card px-3 py-1.5 font-mono text-[10px] font-bold tracking-widest uppercase"
           >
@@ -112,12 +125,13 @@ export function ProfileHeader({
           </button>
           <Link
             to="/profile"
+            hash="my-anime-library"
             className="ink-panel-sm ink-press bg-accent px-4 py-1.5 font-mono text-[10px] font-bold tracking-widest text-accent-foreground uppercase"
           >
             <Heart className="mr-1 inline size-3" /> My library
           </Link>
         </div>
       </div>
-    </div>
+    </header>
   );
 }

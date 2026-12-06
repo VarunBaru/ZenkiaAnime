@@ -101,7 +101,7 @@ function AnimeDetailPage() {
 
   const pageTitle = anime.data ? anime.data.title_english || anime.data.title : null;
   useEffect(() => {
-    if (pageTitle) document.title = `${pageTitle} — AnimeHub`;
+    if (pageTitle) document.title = `${pageTitle} — Zenkia Anime`;
   }, [pageTitle]);
   const recommendations = useQuery({ ...recommendationsQuery(id), enabled: anime.isSuccess });
   // Auto-load episodes when anime data is available
@@ -406,7 +406,7 @@ function AnimeDetailPage() {
         <section>
           <h2 className="mb-4 font-display text-xl sm:text-2xl">Where to watch</h2>
           <h3 className="mb-3 font-mono text-[11px] font-bold tracking-widest uppercase">
-            Watch on AnimeHub
+            Watch on Zenkia Anime
           </h3>
           <Link
             to="/watch/$animeId/$episodeNumber"
@@ -443,7 +443,7 @@ function AnimeDetailPage() {
             </div>
           )}
           <p className="mt-4 font-mono text-[11px] text-muted-foreground">
-            AnimeHub playback uses authorized embedded sources. External links go only to official
+            Zenkia Anime playback uses authorized embedded sources. External links go only to official
             platforms listed for this title.
           </p>
         </section>

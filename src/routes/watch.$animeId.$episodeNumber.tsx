@@ -386,8 +386,8 @@ function WatchPage() {
         )}
       </div>
 
-      <div className="ink-panel-sm flex flex-wrap items-center gap-4 bg-card p-3">
-        <div className="flex flex-wrap items-center gap-3">
+      <div className="ink-panel-sm flex flex-wrap items-center gap-3 sm:gap-4 bg-card p-3">
+        <div className="flex w-full flex-wrap items-center gap-2.5 sm:gap-3">
           <span className="font-mono text-[11px] font-bold tracking-widest uppercase">
             Audio source
           </span>
@@ -403,7 +403,7 @@ function WatchPage() {
                 role="radio"
                 aria-checked={activeLang === l}
                 onClick={() => setSourceLang(l)}
-                className={`px-3 py-1.5 font-mono text-[11px] font-bold tracking-widest uppercase outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                className={`px-2.5 sm:px-3 py-1.5 font-mono text-[10px] sm:text-[11px] font-bold tracking-widest uppercase outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                   activeLang === l
                     ? "bg-accent text-accent-foreground underline underline-offset-4"
                     : "hover:bg-muted"
@@ -427,7 +427,7 @@ function WatchPage() {
                 }
               }}
               title="Auto-play next episode when this one ends"
-              className="inline-flex items-center gap-1.5 border-2 border-border bg-background px-3 py-1.5 font-mono text-[11px] font-bold tracking-widest uppercase hover:bg-muted"
+              className="inline-flex items-center gap-1.5 border-2 border-border bg-background px-3 py-1.5 font-mono text-[10px] sm:text-[11px] font-bold tracking-widest uppercase hover:bg-muted"
             >
               {autoPlay ? <Check className="size-3.5" /> : <Play className="size-3.5" />}
               Auto next
@@ -554,14 +554,14 @@ function WatchPage() {
         <button
           onClick={() => hasPrev && go(episode - 1)}
           disabled={!hasPrev}
-          className="ink-panel-sm ink-press inline-flex items-center gap-2 bg-card px-4 py-2.5 font-mono text-[11px] font-bold tracking-widest uppercase disabled:opacity-40"
+          className="ink-panel-sm ink-press inline-flex flex-1 sm:flex-initial items-center justify-center gap-2 bg-card px-4 py-2.5 font-mono text-[11px] font-bold tracking-widest uppercase disabled:opacity-40"
         >
           <ChevronLeft className="size-4" strokeWidth={3} /> Previous
         </button>
         <button
           onClick={() => hasNext && go(episode + 1)}
           disabled={!hasNext}
-          className="ink-panel-sm ink-press inline-flex items-center gap-2 bg-accent px-4 py-2.5 font-mono text-[11px] font-bold tracking-widest text-accent-foreground uppercase disabled:opacity-40"
+          className="ink-panel-sm ink-press inline-flex flex-1 sm:flex-initial items-center justify-center gap-2 bg-accent px-4 py-2.5 font-mono text-[11px] font-bold tracking-widest text-accent-foreground uppercase disabled:opacity-40"
         >
           Next <ChevronRight className="size-4" strokeWidth={3} />
         </button>
@@ -685,12 +685,12 @@ function WatchPage() {
           }
 
           return (
-            <div className="grid max-h-[400px] grid-cols-5 gap-2 overflow-y-auto sm:grid-cols-8 md:grid-cols-10 lg:grid-cols-12">
+            <div className="grid max-h-[400px] grid-cols-5 gap-1.5 sm:gap-2 overflow-y-auto sm:grid-cols-8 md:grid-cols-10 lg:grid-cols-12">
               {filtered.map((opt) => (
                 <button
                   key={opt.n}
                   onClick={() => go(opt.n)}
-                  className={`ink-panel-sm p-3 font-mono text-xs font-bold transition-all hover:scale-105 ${
+                  className={`ink-panel-sm p-2.5 sm:p-3 font-mono text-xs font-bold transition-all hover:scale-105 ${
                     opt.n === episode
                       ? "bg-accent text-accent-foreground ring-2 ring-accent ring-offset-2 ring-offset-background"
                       : "bg-card hover:bg-muted"
@@ -707,7 +707,7 @@ function WatchPage() {
 
       <p className="flex items-start gap-2 font-mono text-[11px] text-muted-foreground">
         <Info className="mt-px size-3.5 shrink-0" strokeWidth={2.5} />
-        Video is played through an authorised third-party embed. AnimeHub hosts no video files.
+        Video is played through an authorised third-party embed. Zenkia Anime hosts no video files.
       </p>
     </div>
   );

@@ -185,6 +185,8 @@ export function ShonenJumpHero({ featuredList }: ShonenJumpHeroProps) {
                   <img
                     src={cover || ""}
                     alt={item.title}
+                    loading="lazy"
+                    decoding="async"
                     className="size-full object-cover transition-transform duration-500 group-hover:scale-110"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent" />

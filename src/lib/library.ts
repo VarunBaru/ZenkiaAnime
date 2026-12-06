@@ -48,6 +48,7 @@ export const watchlistQuery = (userId: string | undefined) =>
   queryOptions({
     queryKey: ["watchlist", userId],
     enabled: Boolean(userId),
+    staleTime: 60_000,
     queryFn: async (): Promise<WatchlistRow[]> => {
       const { data, error } = await supabase
         .from("watchlist")
@@ -63,6 +64,7 @@ export const historyQuery = (userId: string | undefined) =>
   queryOptions({
     queryKey: ["history", userId],
     enabled: Boolean(userId),
+    staleTime: 60_000,
     queryFn: async (): Promise<HistoryRow[]> => {
       const { data, error } = await supabase
         .from("watch_history")
@@ -80,6 +82,7 @@ export const profileQuery = (userId: string | undefined) =>
   queryOptions({
     queryKey: ["profile", userId],
     enabled: Boolean(userId),
+    staleTime: 60_000,
     queryFn: async () => {
       const { data, error } = await supabase
         .from("profiles")
@@ -280,6 +283,7 @@ export const favoritesQuery = (userId: string | undefined) =>
   queryOptions({
     queryKey: ["favorites", userId],
     enabled: Boolean(userId),
+    staleTime: 60_000,
     queryFn: async (): Promise<FavoriteRow[]> => {
       const { data, error } = await supabase
         .from("favorites")
@@ -295,6 +299,7 @@ export const achievementsQuery = (userId: string | undefined) =>
   queryOptions({
     queryKey: ["achievements", userId],
     enabled: Boolean(userId),
+    staleTime: 60_000,
     queryFn: async (): Promise<AchievementRow[]> => {
       const { data, error } = await supabase
         .from("achievements")

@@ -65,6 +65,7 @@ export function ShonenJumpRail({
                   src={coverUrl || ""}
                   alt={anime.title}
                   loading="lazy"
+                  decoding="async"
                   className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
 

@@ -146,7 +146,7 @@ export function NetflixHeroSection({
             </p>
 
             {/* Actions: Play and More Info */}
-            <div className="flex items-center gap-3 pt-2">
+            <div className="flex flex-wrap items-center gap-3 pt-2">
               <Link
                 to="/watch/$animeId/$episodeNumber"
                 params={{ animeId: String(current.mal_id), episodeNumber: "1" }}
@@ -164,12 +164,29 @@ export function NetflixHeroSection({
                 <Info className="size-4" />
                 <span>More Info</span>
               </Link>
+
+              {/* Inline dots on small phones so they never overlap CTA buttons */}
+              {featuredList.length > 1 && (
+                <div className="ml-auto flex items-center gap-1.5 sm:hidden">
+                  {featuredList.slice(0, 5).map((_, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() => setCurrentIndex(idx)}
+                      className={`h-1.5 transition-all rounded-full ${
+                        idx === currentIndex % 5 ? "w-5 bg-white" : "w-1.5 bg-white/40"
+                      }`}
+                      aria-label={`Go to slide ${idx + 1}`}
+                    />
+                  ))}
+                </div>
+              )}
             </div>
           </div>
 
-          {/* Carousel Pagination Dots in Bottom Right */}
+          {/* Carousel Pagination Dots in Bottom Right (sm+) */}
           {featuredList.length > 1 && (
-            <div className="absolute bottom-5 right-6 z-20 flex items-center gap-1.5">
+            <div className="absolute bottom-5 right-6 z-20 hidden sm:flex items-center gap-1.5">
               {featuredList.slice(0, 5).map((_, idx) => (
                 <button
                   key={idx}
