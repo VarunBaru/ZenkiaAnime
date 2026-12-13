@@ -3,7 +3,6 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   ChevronDown,
-  Globe,
   LogOut,
   Menu,
   User as UserIcon,
@@ -73,44 +72,36 @@ export function NetflixHeaderBar() {
       </div>
 
       {/* Top Right Audio Preference + User Profile Avatar & Theme Menu */}
-      <div className="relative ml-auto flex items-center gap-2 sm:gap-3">
-        {/* Audio Language Selector (Repositioned from Sidebar for quick access) */}
+      <div className="relative ml-auto flex items-center gap-2.5 sm:gap-3">
+        {/* Compact Audio EN / JP Pill Toggle */}
         <div
           role="group"
           aria-label="Audio preference"
-          className="flex items-center gap-0.5 rounded-full border border-white/10 bg-white/[0.04] p-1 backdrop-blur-md"
+          className="inline-flex items-center rounded-full border border-white/15 bg-[#121318] p-1 shadow-inner"
         >
-          <span className="hidden sm:inline-flex items-center gap-1.5 pl-2 pr-1 text-[10px] font-bold tracking-wider text-white/50 uppercase">
-            <Globe className="size-3 text-[#E50914]" />
-            Audio
-          </span>
           <button
             type="button"
             onClick={() => setLanguage("en")}
             aria-pressed={language === "en"}
-            className={`flex items-center gap-1 rounded-full px-2 sm:px-2.5 py-1 text-[11px] font-bold transition-all ${
+            className={`rounded-full px-3 py-1 text-[11px] font-black tracking-wide uppercase transition-all duration-200 ${
               language === "en"
-                ? "bg-white text-black shadow-sm"
-                : "text-white/60 hover:text-white"
+                ? "bg-[#E60012] text-white shadow-[0_2px_10px_rgba(230,0,18,0.45)]"
+                : "text-white/55 hover:text-white"
             }`}
           >
-            <span>🇬🇧</span>
-            <span className="hidden md:inline">English</span>
-            <span className="md:hidden">EN</span>
+            EN
           </button>
           <button
             type="button"
             onClick={() => setLanguage("jp")}
             aria-pressed={language === "jp"}
-            className={`flex items-center gap-1 rounded-full px-2 sm:px-2.5 py-1 text-[11px] font-bold transition-all ${
+            className={`rounded-full px-3 py-1 text-[11px] font-black tracking-wide uppercase transition-all duration-200 ${
               language === "jp"
-                ? "bg-white text-black shadow-sm"
-                : "text-white/60 hover:text-white"
+                ? "bg-[#E60012] text-white shadow-[0_2px_10px_rgba(230,0,18,0.45)]"
+                : "text-white/55 hover:text-white"
             }`}
           >
-            <span>🇯🇵</span>
-            <span className="hidden md:inline">Japanese</span>
-            <span className="md:hidden">JP</span>
+            JP
           </button>
         </div>
 
