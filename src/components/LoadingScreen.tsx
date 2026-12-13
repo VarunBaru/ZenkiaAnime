@@ -1,105 +1,69 @@
 import { usePreferences } from "@/lib/preferences";
 
-export function LoadingScreen({ label = "Powering up Zenkai…" }: { label?: string }) {
+export function LoadingScreen({ label = "Loading…" }: { label?: string }) {
   const { theme } = usePreferences();
   const isJump = theme === "shonen-jump";
   const isManga = theme === "manga";
 
-  const accentColor = isJump ? "#E60012" : isManga ? "var(--accent)" : "#E50914";
+  // Minimal anime-inspired color palette per theme
+  const colors = {
+    jump: {
+      primary: "#E60012", // red accent
+      secondary: "#FFCC00", // gold accent
+    },
+    manga: {
+      primary: "var(--accent)", // theme-defined accent
+      secondary: "var(--foreground)", // white/foreground
+    },
+    netflix: {
+      primary: "#E50914", // Netflix red
+      secondary: "#FFFFFF", // white
+    },
+  };
+
+  const color = isJump
+    ? colors.jump
+    : isManga
+    ? colors.manga
+    : colors.netflix;
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex min-h-dvh flex-col items-center justify-center overflow-hidden px-6 ${
-        isManga ? "bg-background text-foreground" : "bg-[#08090d] text-white"
-      }`}
+      className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-black text-white"
       role="status"
       aria-live="polite"
     >
-      {/* Ambient radial glow */}
-      {!isManga && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background: isJump
-              ? "radial-gradient(circle at 50% 45%, rgba(230, 0, 18, 0.22) 0%, rgba(255, 204, 0, 0.08) 38%, transparent 70%)"
-              : "radial-gradient(circle at 50% 45%, rgba(229, 9, 20, 0.2) 0%, rgba(255, 255, 255, 0.03) 40%, transparent 70%)",
-          }}
-        />
-      )}
-
-      <div className="relative z-10 flex flex-col items-center text-center">
-        {/* Animated Emblem + Ring */}
-        <div className="relative mb-6 flex size-24 items-center justify-center sm:size-28">
-          <span
-            aria-hidden="true"
-            className="absolute inset-0 animate-ping rounded-full opacity-25"
-            style={{ backgroundColor: accentColor, animationDuration: "2.2s" }}
-          />
-          <span
-            aria-hidden="true"
-            className="zenkai-loader-ring absolute -inset-2 rounded-full border-2 border-transparent"
-            style={{
-              borderTopColor: accentColor,
-              borderRightColor: isJump ? "#FFCC00" : "rgba(255,255,255,0.28)",
-            }}
-          />
+      <div className="relative flex flex-col items-center gap-4 pt-20">
+        {/* Minimal anime-style spinner */}
+        <div className="relative w-16 h-16">
           <div
-            className={`relative flex size-20 items-center justify-center overflow-hidden rounded-2xl border shadow-2xl sm:size-24 ${
-              isManga
-                ? "border-border bg-card shadow-[4px_4px_0_0_var(--border)]"
-                : "border-white/15 bg-[#12141c]"
-            }`}
+            className="loader-spinner absolute inset-0 rotate-0 duration-750 ease-linear"
+            style={{ borderColor: color.primary }}
           >
-            <img
-              src="/brand-icon.webp"
-              alt="Zenkai Anime"
-              className="size-14 object-contain sm:size-16"
-            />
+            <div className="loader-inner absolute inset-0 transform rotate-180" />
           </div>
         </div>
 
-        {/* Brand Title */}
-        <div className="flex items-center gap-2">
-          <span
-            className="font-display text-3xl font-black tracking-tighter uppercase sm:text-4xl"
-            style={{ color: isJump ? "#FFCC00" : isManga ? "var(--foreground)" : "#ffffff" }}
-          >
+        {/* Brand mark */}
+        <div className="flex items-center gap-2 text-sm">
+          <span className="font-medium uppercase tracking-wider">
             ZENKAI
           </span>
-          <span
-            className="rounded px-2 py-0.5 font-mono text-[10px] font-black tracking-widest uppercase"
-            style={{
-              backgroundColor: accentColor,
-              color: "#ffffff",
-            }}
-          >
+          <span className="text-[0.6em] font-mono bg-primary-600/20 text-primary-400 rounded px-1.5 py-0.5">
             ANIME
           </span>
         </div>
 
-        {/* Smooth animated bar */}
-        <div
-          className={`mt-6 h-1.5 w-48 overflow-hidden rounded-full sm:w-56 ${
-            isManga ? "border border-border bg-muted" : "bg-white/10"
-          }`}
-        >
+        {/* Subtle progress indicator */}
+        <div className="w-24 h-1.5 bg-gray-800 rounded-full overflow-hidden">
           <div
-            className="zenkai-loader-bar h-full w-1/2 rounded-full"
-            style={{
-              background: isJump
-                ? "linear-gradient(90deg, #E60012, #FFCC00, #E60012)"
-                : `linear-gradient(90deg, transparent, ${accentColor}, #ffffff, ${accentColor}, transparent)`,
-            }}
+            className="h-full bg-primary-500 transition-all duration-1500 ease-in-out"
+            style={{ width: isManga ? "75%" : "50%" }}
           />
         </div>
 
         {/* Accessible Status Label */}
-        <p
-          className={`mt-4 font-mono text-[11px] font-semibold tracking-[0.22em] uppercase ${
-            isManga ? "text-muted-foreground" : "text-white/60"
-          }`}
-        >
+        <p className="text-xs text-gray-400 uppercase tracking-wider">
           {label}
         </p>
       </div>

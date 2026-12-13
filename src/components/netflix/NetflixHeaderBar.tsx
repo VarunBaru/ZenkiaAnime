@@ -3,23 +3,23 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   ChevronDown,
+  Globe,
   LogOut,
   Menu,
   User as UserIcon,
-  X,
   Bookmark,
   Layers,
 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { profileQuery } from "@/lib/library";
 import { supabase } from "@/integrations/supabase/client";
-import { usePreferences, type ThemePref } from "@/lib/preferences";
+import { usePreferences } from "@/lib/preferences";
 import { NetflixSidebar } from "./NetflixSidebar";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 
 export function NetflixHeaderBar() {
   const { user } = useAuth();
-  const { theme, setTheme } = usePreferences();
+  const { theme, setTheme, language, setLanguage } = usePreferences();
   const queryClient = useQueryClient();
   const navigate = useNavigate();
   const profile = useQuery(profileQuery(user?.id));
@@ -72,8 +72,48 @@ export function NetflixHeaderBar() {
         {/* Empty left spacing */}
       </div>
 
-      {/* Top Right User Profile Avatar & Theme Menu */}
-      <div className="relative ml-auto flex items-center gap-3">
+      {/* Top Right Audio Preference + User Profile Avatar & Theme Menu */}
+      <div className="relative ml-auto flex items-center gap-2 sm:gap-3">
+        {/* Audio Language Selector (Repositioned from Sidebar for quick access) */}
+        <div
+          role="group"
+          aria-label="Audio preference"
+          className="flex items-center gap-0.5 rounded-full border border-white/10 bg-white/[0.04] p-1 backdrop-blur-md"
+        >
+          <span className="hidden sm:inline-flex items-center gap-1.5 pl-2 pr-1 text-[10px] font-bold tracking-wider text-white/50 uppercase">
+            <Globe className="size-3 text-[#E50914]" />
+            Audio
+          </span>
+          <button
+            type="button"
+            onClick={() => setLanguage("en")}
+            aria-pressed={language === "en"}
+            className={`flex items-center gap-1 rounded-full px-2 sm:px-2.5 py-1 text-[11px] font-bold transition-all ${
+              language === "en"
+                ? "bg-white text-black shadow-sm"
+                : "text-white/60 hover:text-white"
+            }`}
+          >
+            <span>🇬🇧</span>
+            <span className="hidden md:inline">English</span>
+            <span className="md:hidden">EN</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setLanguage("jp")}
+            aria-pressed={language === "jp"}
+            className={`flex items-center gap-1 rounded-full px-2 sm:px-2.5 py-1 text-[11px] font-bold transition-all ${
+              language === "jp"
+                ? "bg-white text-black shadow-sm"
+                : "text-white/60 hover:text-white"
+            }`}
+          >
+            <span>🇯🇵</span>
+            <span className="hidden md:inline">Japanese</span>
+            <span className="md:hidden">JP</span>
+          </button>
+        </div>
+
         {user ? (
           <div className="relative">
             <button

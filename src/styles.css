@@ -393,14 +393,14 @@
   }
 }
 
-/* Custom Zenkai loading screen keyframes */
-@keyframes zenkia-loader-spin {
+/* Loading screen keyframes */
+@keyframes loader-spin {
   to {
     transform: rotate(360deg);
   }
 }
 
-@keyframes zenkia-loader-slide {
+@keyframes loader-slide {
   0% {
     transform: translateX(-110%);
   }
@@ -409,12 +409,35 @@
   }
 }
 
-.zenkai-loader-ring {
-  animation: zenkia-loader-spin 1.15s linear infinite;
+@keyframes pulse-subtle {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
 }
 
-.zenkai-loader-bar {
-  animation: zenkia-loader-slide 1.35s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+/* Loading utilities */
+@layer utilities {
+  .loader-spinner {
+    animation: loader-spin 1s linear infinite;
+    border: 3px solid currentColor;
+    border-top-color: transparent;
+    border-radius: 50%;
+  }
+
+  .loader-inner {
+    animation: loader-slide 1.35s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: currentColor;
+  }
+
+  .pulse-subtle {
+    animation: pulse-subtle 2s ease-in-out infinite;
+  }
 }
 
 /* Netflix-inspired browsing chrome and title rails. */

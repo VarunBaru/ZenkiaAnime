@@ -6,14 +6,12 @@ import {
   Tv,
   Film,
   Plus,
-  Globe,
   Clock,
   Bookmark,
   Download,
   User as UserIcon,
   Search,
 } from "lucide-react";
-import { usePreferences } from "@/lib/preferences";
 import { useAuth } from "@/hooks/useAuth";
 import { DownloadsModal } from "./DownloadsModal";
 
@@ -21,7 +19,6 @@ export function NetflixSidebar({ onNavigate }: { onNavigate?: () => void }) {
   const navigate = useNavigate();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const searchStr = useRouterState({ select: (s) => s.location.searchStr });
-  const { language, setLanguage } = usePreferences();
   const { user } = useAuth();
   const [searchTerm, setSearchTerm] = useState("");
   const [downloadsOpen, setDownloadsOpen] = useState(false);
@@ -141,50 +138,6 @@ export function NetflixSidebar({ onNavigate }: { onNavigate?: () => void }) {
                 <span>My List</span>
               </Link>
             </nav>
-          </div>
-
-          {/* Audio Language Preference Section - Visually Appealing */}
-          <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-3 backdrop-blur-md">
-            <div className="flex items-center justify-between mb-2.5">
-              <div className="flex items-center gap-2">
-                <div className="grid size-6 place-items-center rounded-lg bg-[#E50914]/20 text-[#E50914]">
-                  <Globe className="size-3.5" />
-                </div>
-                <span className="text-[11px] font-bold tracking-wider text-white uppercase">
-                  Audio
-                </span>
-              </div>
-              <span className="rounded-full bg-[#E50914]/15 px-2 py-0.5 text-[9px] font-extrabold text-[#E50914] tracking-widest uppercase">
-                {language === "en" ? "EN DUB" : "JP SUB"}
-              </span>
-            </div>
-
-            <div className="grid grid-cols-2 gap-1.5 rounded-xl bg-black/50 p-1 border border-white/5">
-              <button
-                type="button"
-                onClick={() => setLanguage("en")}
-                className={`flex items-center justify-center gap-1.5 rounded-lg py-1.5 text-xs font-bold transition-all ${
-                  language === "en"
-                    ? "bg-white text-black shadow-md scale-[1.02]"
-                    : "text-white/60 hover:text-white hover:bg-white/5"
-                }`}
-              >
-                <span>🇬🇧</span>
-                <span>English</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setLanguage("jp")}
-                className={`flex items-center justify-center gap-1.5 rounded-lg py-1.5 text-xs font-bold transition-all ${
-                  language === "jp"
-                    ? "bg-white text-black shadow-md scale-[1.02]"
-                    : "text-white/60 hover:text-white hover:bg-white/5"
-                }`}
-              >
-                <span>🇯🇵</span>
-                <span>Japanese</span>
-              </button>
-            </div>
           </div>
 
           {/* Library Section */}
