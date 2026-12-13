@@ -418,6 +418,21 @@
   }
 }
 
+@keyframes zenkia-hero-fill {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+.zenkai-hero-progress {
+  animation-name: zenkia-hero-fill;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
 /* Loading utilities */
 @layer utilities {
   .loader-spinner {

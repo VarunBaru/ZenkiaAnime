@@ -5,8 +5,8 @@ import type { Anime } from "@/lib/jikan";
 import { posterOf } from "@/lib/jikan";
 import type { HistoryRow } from "@/lib/library";
 
-const AUTO_ROTATE_MS = 6500;
-const MAX_FEATURED = 5;
+const AUTO_ROTATE_MS = 4500;
+const MAX_FEATURED = 6;
 
 function getSlideMeta(anime: Anime) {
   const poster = posterOf(anime, true) || "";
@@ -47,8 +47,12 @@ export function NetflixHeroSection({
   const prevSlide = () => setActiveIndex((prev) => (prev - 1 + count) % count);
   const nextSlide = () => setActiveIndex((prev) => (prev + 1) % count);
 
-  const sideCount = Math.max(1, count - 1);
-  const gapPx = 12;
+  const gapPx = 14;
+  // On 5+ featured items, show 1 expanded hero + 2 broad side cards (52% + 24% + 24%) and slide the rest smoothly.
+  // On 2-4 featured items, fit all cards cleanly across the row with broad widths.
+  const visibleSideCount = count >= 5 ? 2 : Math.max(1, count - 1);
+  const heroPct = count === 1 ? 100 : count >= 5 ? 52 : count === 2 ? 62 : 54;
+  const sideTotalPct = 100 - heroPct;
 
   return (
     <section
@@ -74,8 +78,12 @@ export function NetflixHeroSection({
 
         {count > 1 && (
           <div className="flex items-center gap-2">
-            {/* Clickable Indicator Pills */}
-            <div className="hidden sm:flex items-center gap-1.5 mr-1" role="tablist" aria-label="Select featured anime">
+            {/* Clickable Indicator Pills with live auto-slide progress */}
+            <div
+              className="hidden sm:flex items-center gap-1.5 mr-1"
+              role="tablist"
+              aria-label="Select featured anime"
+            >
               {slides.map((item, idx) => {
                 const isSelected = idx === safeActive;
                 const itemTitle = item.title_english || item.title;
@@ -87,12 +95,23 @@ export function NetflixHeroSection({
                     aria-selected={isSelected}
                     aria-label={`Show ${itemTitle}`}
                     onClick={() => setActiveIndex(idx)}
-                    className={`h-1.5 rounded-full transition-all duration-300 ${
+                    className={`relative h-1.5 overflow-hidden rounded-full transition-all duration-300 ${
                       isSelected
-                        ? "w-6 bg-[#E50914] shadow-[0_0_10px_rgba(229,9,20,0.6)]"
+                        ? "w-8 bg-white/25 shadow-[0_0_10px_rgba(229,9,20,0.4)]"
                         : "w-2 bg-white/25 hover:bg-white/55"
                     }`}
-                  />
+                  >
+                    {isSelected && (
+                      <span
+                        key={safeActive}
+                        className="zenkai-hero-progress absolute inset-y-0 left-0 rounded-full bg-[#E50914]"
+                        style={{
+                          animationDuration: `${AUTO_ROTATE_MS}ms`,
+                          animationPlayState: isHovered ? "paused" : "running",
+                        }}
+                      />
+                    )}
+                  </button>
                 );
               })}
             </div>
@@ -117,67 +136,92 @@ export function NetflixHeroSection({
         )}
       </div>
 
-      {/* Desktop / Tablet: Animated Expandable Carousel (Zero Layout Shift) */}
-      <div className="relative hidden md:block h-[390px] lg:h-[440px] xl:h-[460px] w-full overflow-hidden">
+      {/* Desktop / Tablet: Animated Auto-Slide Expandable Carousel with Broad Side Cards */}
+      <div className="relative hidden md:block h-[390px] lg:h-[430px] xl:h-[455px] w-full overflow-hidden">
         {slides.map((anime, idx) => {
           const slot = (idx - safeActive + count) % count;
           const isActive = slot === 0;
+          const isVisibleSide = slot >= 1 && slot <= visibleSideCount;
+          const isExitingLeft = count >= 5 && slot === count - 1;
+          const isOffstageQueue = count >= 5 && slot > visibleSideCount && slot < count - 1;
           const meta = getSlideMeta(anime);
 
-          const heroPct = count === 1 ? 100 : 56;
-          const sideTotalPct = 100 - heroPct;
+          const singleSideWidth = `calc((${sideTotalPct}% - ${(visibleSideCount - 1) * gapPx}px) / ${visibleSideCount})`;
           const sidePos = slot - 1;
-          const totalGapPx = sideCount * gapPx;
 
-          const cardStyle: React.CSSProperties =
-            count === 1
-              ? {
-                  left: "0%",
-                  width: "100%",
-                  zIndex: 20,
-                  opacity: 1,
-                  transform: "scale(1)",
-                }
-              : isActive
-                ? {
-                    left: "0%",
-                    width: `calc(${heroPct}% - ${gapPx}px)`,
-                    zIndex: 20,
-                    opacity: 1,
-                    transform: "scale(1)",
-                  }
-                : {
-                    left: `calc(${heroPct}% + ${sidePos} * ((${sideTotalPct}% - ${totalGapPx - gapPx}px) / ${sideCount} + ${gapPx}px))`,
-                    width: `calc((${sideTotalPct}% - ${totalGapPx - gapPx}px) / ${sideCount})`,
-                    zIndex: count - slot,
-                    opacity: 0.94,
-                    transform: "scale(0.985)",
-                  };
+          let cardStyle: React.CSSProperties;
+          if (count === 1) {
+            cardStyle = {
+              left: "0%",
+              width: "100%",
+              zIndex: 30,
+              opacity: 1,
+              transform: "translate3d(0,0,0) scale(1)",
+            };
+          } else if (isActive) {
+            cardStyle = {
+              left: "0%",
+              width: `calc(${heroPct}% - ${gapPx}px)`,
+              zIndex: 30,
+              opacity: 1,
+              transform: "translate3d(0,0,0) scale(1)",
+            };
+          } else if (isVisibleSide) {
+            cardStyle = {
+              left: `calc(${heroPct}% + ${sidePos} * ((${sideTotalPct}% - ${(visibleSideCount - 1) * gapPx}px) / ${visibleSideCount} + ${gapPx}px))`,
+              width: singleSideWidth,
+              zIndex: 25 - slot,
+              opacity: 0.96,
+              transform: "translate3d(0,0,0) scale(0.99)",
+            };
+          } else if (isExitingLeft) {
+            // Smoothly shrink & slide left offscreen as it leaves active position
+            cardStyle = {
+              left: "-26%",
+              width: singleSideWidth,
+              zIndex: 10,
+              opacity: 0,
+              transform: "translate3d(0,0,0) scale(0.92)",
+              pointerEvents: "none",
+            };
+          } else {
+            // Waiting offstage right ready to slide smoothly into the broad side slot
+            cardStyle = {
+              left: "103%",
+              width: singleSideWidth,
+              zIndex: 5,
+              opacity: 0,
+              transform: "translate3d(0,0,0) scale(0.95)",
+              pointerEvents: "none",
+            };
+          }
 
           return (
             <div
               key={anime.mal_id}
               style={{
                 ...cardStyle,
-                transition:
-                  "left 650ms cubic-bezier(0.22, 1, 0.36, 1), width 650ms cubic-bezier(0.22, 1, 0.36, 1), transform 650ms cubic-bezier(0.22, 1, 0.36, 1), opacity 500ms ease, border-color 300ms ease",
+                transition: isOffstageQueue
+                  ? "none"
+                  : "left 700ms cubic-bezier(0.22, 1, 0.36, 1), width 700ms cubic-bezier(0.22, 1, 0.36, 1), transform 700ms cubic-bezier(0.22, 1, 0.36, 1), opacity 550ms ease, border-color 300ms ease",
               }}
               onClick={() => {
-                if (!isActive) setActiveIndex(idx);
+                if (isVisibleSide) setActiveIndex(idx);
               }}
-              role={isActive ? undefined : "button"}
-              tabIndex={isActive ? undefined : 0}
+              role={isVisibleSide ? "button" : undefined}
+              tabIndex={isVisibleSide ? 0 : -1}
               onKeyDown={(e) => {
-                if (!isActive && (e.key === "Enter" || e.key === " ")) {
+                if (isVisibleSide && (e.key === "Enter" || e.key === " ")) {
                   e.preventDefault();
                   setActiveIndex(idx);
                 }
               }}
-              aria-label={isActive ? undefined : `Expand ${meta.title}`}
+              aria-hidden={!isActive && !isVisibleSide}
+              aria-label={isVisibleSide ? `Expand ${meta.title}` : undefined}
               className={`group absolute top-0 bottom-0 overflow-hidden rounded-3xl border bg-[#0e1016] shadow-2xl ${
                 isActive
                   ? "border-white/15 cursor-default"
-                  : "border-white/10 cursor-pointer hover:border-[#E50914]/70 hover:opacity-100"
+                  : "border-white/10 cursor-pointer hover:border-[#E50914]/75 hover:opacity-100"
               }`}
             >
               {/* Artwork Layer */}
@@ -196,7 +240,7 @@ export function NetflixHeroSection({
                 className={`absolute inset-0 transition-opacity duration-500 ${
                   isActive
                     ? "bg-gradient-to-t from-[#08090d] via-[#08090d]/55 to-transparent opacity-100"
-                    : "bg-gradient-to-t from-[#08090d] via-[#08090d]/45 to-black/25 opacity-95"
+                    : "bg-gradient-to-t from-[#08090d] via-[#08090d]/45 to-black/20 opacity-95"
                 }`}
               />
               {isActive && (
@@ -260,16 +304,16 @@ export function NetflixHeroSection({
                 </div>
               </div>
 
-              {/* Smaller Side Poster Overlay (visible when card is collapsed on the side) */}
+              {/* Broad Side Poster Overlay */}
               <div
-                className={`absolute inset-0 flex flex-col justify-between p-3.5 transition-all duration-400 ${
+                className={`absolute inset-0 flex flex-col justify-between p-4 transition-all duration-400 ${
                   isActive
                     ? "opacity-0 pointer-events-none"
                     : "opacity-100 delay-100 pointer-events-auto"
                 }`}
               >
                 <div className="flex items-center justify-between">
-                  <span className="rounded-md bg-black/60 px-1.5 py-0.5 font-mono text-[10px] font-bold text-white/80 backdrop-blur-sm">
+                  <span className="rounded-md bg-black/65 px-2 py-0.5 font-mono text-[10px] font-bold text-white/85 backdrop-blur-sm">
                     0{idx + 1}
                   </span>
                 </div>
@@ -281,7 +325,7 @@ export function NetflixHeroSection({
                       {meta.typeLabel}
                     </span>
                   </div>
-                  <p className="line-clamp-2 font-bold text-xs lg:text-sm text-white uppercase tracking-tight leading-tight">
+                  <p className="line-clamp-2 font-bold text-sm text-white uppercase tracking-tight leading-tight">
                     {meta.title}
                   </p>
                   <p className="text-[11px] font-semibold text-emerald-400">
@@ -295,19 +339,33 @@ export function NetflixHeroSection({
         })}
       </div>
 
-      {/* Mobile Layout: Animated Active Landscape Hero + Interactive Poster Strip */}
+      {/* Mobile Layout: Sliding Active Landscape Hero + Broad Scrollable Poster Cards */}
       <div className="space-y-3 md:hidden">
         <div className="relative h-[370px] w-full overflow-hidden rounded-2xl border border-white/10 bg-[#0e1016] shadow-2xl">
           {slides.map((anime, idx) => {
-            const isSelected = idx === safeActive;
+            const slot = (idx - safeActive + count) % count;
+            const isSelected = slot === 0;
+            const isPrev = count > 1 && slot === count - 1;
+            const isOffstage = count > 2 && !isSelected && !isPrev;
             const meta = getSlideMeta(anime);
+
             return (
               <div
                 key={anime.mal_id}
-                className={`absolute inset-0 transition-all duration-500 ease-out ${
+                style={{
+                  transition: isOffstage
+                    ? "none"
+                    : "transform 600ms cubic-bezier(0.22, 1, 0.36, 1), opacity 450ms ease",
+                  transform: isSelected
+                    ? "translateX(0%) scale(1)"
+                    : isPrev
+                      ? "translateX(-100%) scale(0.96)"
+                      : "translateX(100%) scale(0.96)",
+                }}
+                className={`absolute inset-0 ${
                   isSelected
-                    ? "opacity-100 scale-100 z-10 pointer-events-auto"
-                    : "opacity-0 scale-[1.03] z-0 pointer-events-none"
+                    ? "opacity-100 z-10 pointer-events-auto"
+                    : "opacity-0 z-0 pointer-events-none"
                 }`}
               >
                 <img
@@ -368,12 +426,9 @@ export function NetflixHeroSection({
           })}
         </div>
 
-        {/* Mobile Smaller Poster Cards + Direct Select */}
+        {/* Mobile Broad Scrollable Poster Cards + Direct Select */}
         {count > 1 && (
-          <div
-            className="grid gap-2"
-            style={{ gridTemplateColumns: `repeat(${count}, minmax(0, 1fr))` }}
-          >
+          <div className="no-scrollbar flex gap-2.5 overflow-x-auto pb-1">
             {slides.map((anime, idx) => {
               const isSelected = idx === safeActive;
               const meta = getSlideMeta(anime);
@@ -383,10 +438,10 @@ export function NetflixHeroSection({
                   type="button"
                   onClick={() => setActiveIndex(idx)}
                   aria-label={`Select ${meta.title}`}
-                  className={`relative aspect-[3/4] overflow-hidden rounded-xl border transition-all duration-300 ${
+                  className={`relative w-28 sm:w-32 shrink-0 aspect-[3/4] overflow-hidden rounded-xl border transition-all duration-300 ${
                     isSelected
-                      ? "border-[#E50914] ring-1 ring-[#E50914] scale-[1.03] opacity-100"
-                      : "border-white/10 opacity-65 hover:opacity-100"
+                      ? "border-[#E50914] ring-1 ring-[#E50914] opacity-100"
+                      : "border-white/10 opacity-70 hover:opacity-100"
                   }`}
                 >
                   <img
@@ -396,10 +451,15 @@ export function NetflixHeroSection({
                     decoding="async"
                     className="size-full object-cover"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-                  <span className="absolute bottom-1 left-1 right-1 truncate text-[9px] font-bold text-white">
-                    {meta.title}
-                  </span>
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+                  <div className="absolute bottom-1.5 left-2 right-2 text-left">
+                    <p className="line-clamp-1 text-[10px] font-bold text-white uppercase">
+                      {meta.title}
+                    </p>
+                    <p className="text-[9px] font-semibold text-emerald-400">
+                      {meta.matchPct}% Match
+                    </p>
+                  </div>
                 </button>
               );
             })}
